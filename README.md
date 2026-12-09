@@ -204,6 +204,10 @@ Some of our users live in war zones, and a leaked name, location or document cou
 - [ ] **Community at launch:** the board and profiles only, or discussions and messaging too?
 - [ ] **Design:** visual identity, building on the quilt.
 
+## Contributors
+
+- **Claude** ([Anthropic](https://www.anthropic.com/claude)): AI assistant, worked on the planning, system design and documentation
+
 ## Related
 
 [GSBB-SITE](https://github.com/miqdadgithub/GSBB-SITE) · [Jitsi](https://github.com/jitsi) · [Stripe](https://stripe.com/en-it)
