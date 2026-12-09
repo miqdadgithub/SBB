@@ -206,7 +206,7 @@ Some of our users live in war zones, and a leaked name, location or document cou
 
 ## Contributors
 
-- **Miqdad** ([miqdadgithub](https://github.com/miqdadgithub)): co-founder
+- **Almiqdad Yahya** ([miqdadgithub](https://github.com/miqdadgithub)): co-founder
 - **Safa Yassin** ([safayassino](https://github.com/safayassino)): co-founder
 - **Claude** ([Anthropic](https://www.anthropic.com/claude)): AI assistant, worked on the planning, system design and documentation
 
