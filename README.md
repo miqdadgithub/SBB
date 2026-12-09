@@ -146,7 +146,7 @@ flowchart TD
 
 Free seats are for people who can't pay. There are three ways in:
 
-1. **Self-registration.** Anyone living in Gaza, Sudan or another listed area who can't afford a course says so when enrolling and gets a free seat. There's no paperwork, and we trust people.
+1. **Self-registration.** Anyone living in Gaza, Sudan or another listed area who can't afford a course says so when enrolling and gets a free seat.
 2. **Referral.** Partner organisations (schools, NGOs, community groups) can recommend students. Referred students get a free seat without asking.
 3. **Other cases.** Someone from Gaza or Sudan who now lives in Germany or France, for example, normally pays the normal price. If their situation calls for it, they can ask for a free seat, and a moderator decides case by case.
 
