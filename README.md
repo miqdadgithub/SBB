@@ -152,7 +152,7 @@ Free seats are for people who can't pay. There are three ways in:
 
 Things to know:
 - Free seats depend on money in the fund. When a course's free seats are full, students join a waiting list.
-- Moderators can look into abuse, but the default is trust.
+- Moderators can look into abuse.
 
 ### 6. Attending a lecture
 
