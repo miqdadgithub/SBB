@@ -210,7 +210,7 @@ flowchart TD
   SD --> FS[Seat reserved<br/>paid from the fund]
   RF --> FS
   MD --> FS
-  MD -- not free --> W
+  MD -- usually normal price --> W
   K --> L[Place held]
   FS --> L
   L --> M{Minimum reached<br/>before deadline?}
@@ -224,7 +224,7 @@ Free seats are for people who can't pay. There are three ways in:
 
 1. **Self-registration.** Anyone living in Gaza, Sudan or another listed area who can't afford a course says so when enrolling and gets a free seat. There's no paperwork, and we trust people.
 2. **Referral.** Partner organisations (schools, NGOs, community groups) can recommend students. Referred students get a free seat without asking.
-3. **Other cases.** Someone from Gaza or Sudan who now lives in Germany or France, for example, can request a free seat, and a moderator decides.
+3. **Other cases.** Someone from Gaza or Sudan who now lives in Germany or France, for example, normally pays the normal price. If their situation calls for it, they can ask for a free seat, and a moderator decides case by case.
 
 Things to know:
 - Free seats depend on money in the fund. When a course's free seats are full, students join a waiting list.
@@ -348,7 +348,7 @@ flowchart TB
 ## Open questions
 
 - [ ] **Name.** Something that works in Arabic, English and Italian.
-- [ ] **Free seats:** which areas are on the list besides Gaza and Sudan? What do moderators decide for students from those places who now live abroad: a free seat, a reduced price, or the normal price?
+- [ ] **Free seats:** which areas are on the list besides Gaza and Sudan? What kind of situation earns a free seat for someone living abroad?
 - [ ] **Legal home:** GSBB in Italy, or a new entity? Needed for Stripe, GDPR, donations and taxes.
 - [ ] **Minors:** school students at launch, or adults first?
 - [ ] **Amounts:** the teacher's fixed rate, the size of the contribution, price limits.
