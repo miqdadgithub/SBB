@@ -24,82 +24,6 @@ This project grows out of two earlier ones: [Gaza Students Beyond Borders](https
 
 ---
 
-## The whole system at a glance
-
-```mermaid
-mindmap
-  root((SBB))
-    People
-      Visitor
-      Student
-        Paying seat
-        Free seat
-      Teacher
-        Applies with documents
-        Proposes courses
-        Gets paid per student
-      Moderator
-        Reviews teachers
-        Reviews courses
-        Reviews free-seat requests
-        Moderates Community
-      Admin
-        Sets rates and limits
-        Runs manual payouts
-    Website
-      Mission
-        Who we are
-        Impact counter
-      Classes
-        Personal calendar
-        Join button
-      Community
-        Course board
-        Teacher profiles
-        Discussions
-      Account
-        Profile and impact
-        Become a teacher
-        Payments and earnings
-    Courses
-      Proposal
-        Lecture-by-lecture plan
-        Schedule and time zone
-        Min and max students
-        Price
-      Review
-      Enrolment
-        Minimum reached → confirmed
-        Deadline missed → cancelled
-      Live lessons
-      Completion
-    Money
-      Paying students
-        Own seat
-        Free-seat contribution
-      Organisation top-up
-      Free-seat fund
-      Teacher pay
-        Stripe Connect
-        Manual payouts
-      Impact receipts
-    Services
-      Supabase
-        Login with Google and email
-        Database
-        Private file storage
-      Stripe
-        Checkout
-        Connect
-      Jitsi
-        Video classrooms
-      Email
-        Confirmations
-        Reminders
-```
-
----
-
 ## Who uses it
 
 | Role | What they can do | How they get the role |
@@ -301,23 +225,55 @@ flowchart LR
 
 ## Technology
 
+We picked every tool for three things: **speed** (fast pages even on weak connections in Gaza and Sudan), **design freedom** (so we can build a distinctive interface, not a template), and **security**. We also prefer well-known, well-maintained tools with large communities over anything exotic.
+
 ```mermaid
 flowchart TB
-  U[Browser or phone] --> APP[SBB web app<br/>Next.js + TypeScript<br/>hosted on Vercel]
-  APP --> SB[(Supabase, EU region<br/>Postgres database<br/>Auth: Google + email<br/>Storage: private documents)]
+  U[Browser or phone] --> CDN[Vercel edge network<br/>HTTPS, firewall, caching]
+  CDN --> APP[SBB web app<br/>Next.js · React · TypeScript<br/>server in the EU]
+  APP --> SB[(Supabase, EU region<br/>Postgres + row-level security<br/>Auth: Google, email, 2FA<br/>Storage: private documents)]
   APP --> ST[Stripe<br/>Checkout + Connect]
-  ST -- webhooks --> APP
-  APP --> JI[Jitsi<br/>8x8 JaaS at first,<br/>self-hosted later]
+  ST -- signed webhooks --> APP
+  APP --> JI[Jitsi<br/>8x8 JaaS first,<br/>self-hosted later]
   APP --> EM[Email<br/>Resend]
+  APP --> RL[Upstash Redis<br/>rate limiting]
+  APP --> MON[Sentry<br/>errors and alerts]
 ```
 
-| Need | Choice | Why |
-|---|---|---|
-| Web app | Next.js, TypeScript, Vercel | One codebase for pages and server logic; right-to-left Arabic; free to start. |
-| Login, database, files | Supabase (EU region) | Google login built in, Postgres, private storage, row-level security so people only see their own data. GDPR-friendly. |
-| Payments | Stripe Checkout + Connect | Handles cards and local methods; saves cards for charging later; pays teachers. |
-| Video classes | Jitsi, embedded with its iframe API | Open source, no install, our branding. Signed tokens decide who is host and who may enter. Start on 8x8's hosted Jitsi (JaaS), move to our own server as classes grow. |
-| Email | Resend | Confirmations, reminders, impact updates. |
+### Front end: what people see
+
+| Choice | Why |
+|---|---|
+| **Next.js (App Router) with React and TypeScript** | Pages are built on the server and arrive ready to show, so first load is fast on slow phones and connections. Images and fonts are optimised automatically. It's the most widely used React framework, so help and hiring are easy. TypeScript catches mistakes before they reach users. |
+| **Tailwind CSS** | Our own design system (colours, type, spacing) defined once and used everywhere. Its logical properties make Arabic right-to-left layouts work without duplicate styles. It ships only the CSS a page uses. |
+| **shadcn/ui on Radix UI** | Unstyled, accessible building blocks (menus, dialogs, forms, tabs) that we style entirely ourselves. They give us keyboard and screen-reader support without a generic look. |
+| **Motion** | Small, purposeful animation (a seat filling up, a stitch appearing) that turns off for people who prefer reduced motion. |
+| **next-intl** | English, Arabic and Italian, with right-to-left switching, dates, times and currencies in each language. |
+| **Progressive Web App** | Students can "install" the site on their phone's home screen and get lesson reminders, with no app store needed. |
+
+### Back end: data and services
+
+| Choice | Why |
+|---|---|
+| **Supabase (EU region)** | Managed Postgres, the most trusted open-source database. **Row-level security** enforces in the database itself who may read or change each row. Built-in login with Google, email and two-factor authentication, private file storage, daily backups with point-in-time recovery. Supabase is open source, so we can move to our own servers later. |
+| **Server Actions and route handlers in Next.js** | All sensitive logic (prices, enrolment, payouts) runs on the server, never in the browser. |
+| **Zod** | Every input is checked against a strict schema on the server before it is used. |
+| **Stripe Checkout + Connect** | Card details go straight to Stripe and never touch our servers. Saves cards so we can charge on confirmation, and pays teachers in supported countries. |
+| **Jitsi via its iframe API** | Open source, no install, our branding. Starts on 8x8's hosted Jitsi (JaaS), and moves to our own server when classes grow, for lower cost and full control. |
+| **Resend** | Transactional email (confirmations, reminders, impact updates), with proper sender authentication so mail doesn't land in spam. |
+| **Upstash Redis** | Rate limits on login, sign-up, enrolment and messages. |
+| **Sentry** | Error tracking and alerts, with personal data stripped out. |
+| **Plausible** | Privacy-friendly analytics with no cookies, so no tracking banner and no profiles of our users. |
+
+### How we build and ship
+
+| Choice | Why |
+|---|---|
+| **GitHub** with protected `main` | Every change goes through a pull request and review. |
+| **GitHub Actions** | On every pull request: type check, lint, tests, and a security scan (CodeQL). |
+| **Vitest and Playwright** | Unit tests for rules such as fees, minimums and the fund; end-to-end tests that click through sign-up, enrolment and joining a class. |
+| **Dependabot** | Keeps libraries patched against known vulnerabilities. |
+| **Vercel preview deployments** | Every pull request gets its own test link, so we can review design changes before they go live. |
 
 ### Main data
 
@@ -332,7 +288,99 @@ flowchart TB
 | `free_seat_requests` | Request, decision, reviewer. |
 | `fund_ledger` | Every movement in and out of the free-seat fund: contributions, top-ups, payments for free seats. |
 | `payouts` | Teacher, amount, method (Stripe or manual), status, reference. |
+| `referrals` | Partner organisations and the students they recommend. |
 | `posts`, `reports` | Community discussions and moderation. |
+| `audit_log` | Every admin and moderator action, append-only. |
+
+---
+
+## Security
+
+Our users include people in war zones. A leak of a name, a location or a document could put someone at real risk, not only embarrass us. Security and privacy are part of the product from the first line of code.
+
+```mermaid
+flowchart LR
+  subgraph Edge
+    H[HTTPS only<br/>HSTS, security headers] --> F[Firewall and<br/>rate limits]
+  end
+  subgraph App
+    A[Login + 2FA] --> Z[Server checks role<br/>and validates input]
+  end
+  subgraph Data
+    R[Row-level security<br/>on every table] --> P[Private storage<br/>short-lived links]
+    R --> L[Audit log<br/>append-only]
+  end
+  F --> A
+  Z --> R
+```
+
+### People's safety and privacy
+
+- **Collect as little as possible.** We store no exact address. Country and time zone are enough, and a city is optional.
+- **Location stays private.** A student's country is never shown publicly. Free-seat status is never shown to other students, and the course board shows only how many free seats are taken.
+- **Display names are allowed.** Students can appear by first name or a nickname.
+- **Data lives in the EU** (Supabase and Vercel EU regions), under GDPR.
+- **People control their data.** They can download everything we hold about them and delete their account. Teacher documents are deleted once their review is finished.
+- **No ad trackers.** No third-party cookies and no selling of data, ever.
+
+### Accounts and access
+
+- **Login:** Google, or email with a magic link or a strong password checked against known breached passwords.
+- **Two-factor authentication** is required for moderators and admins, and offered to everyone.
+- **Least privilege.** Each role sees only what it needs. Moderators see a teacher's documents only during that review.
+- **Row-level security on every table.** Even if a bug in the app asked for someone else's data, the database itself refuses.
+- **The database master key stays on the server.** It never reaches the browser and is never written into code.
+- **Sessions** use secure, HTTP-only cookies that expire, and are signed out on password change.
+
+### Uploaded documents
+
+- They're kept in a private bucket. They can only be opened through links that expire within minutes.
+- Only PDF and image files are accepted, up to a size limit. They're scanned for malware before a moderator opens them.
+- Every time a document is opened, that access is recorded.
+- Documents are deleted automatically after the review.
+
+### Payments and money
+
+- **No card data on our side.** Stripe Checkout handles it, which keeps us in the lightest card-security category (PCI SAQ A).
+- **Prices are calculated on the server**, never trusted from the browser.
+- **Stripe webhooks are verified** by signature and processed only once, so a payment can't be counted twice.
+- **The fund ledger is append-only.** Entries are never edited, only corrected by new entries, so every euro can be traced.
+- **Manual payouts need two people:** one admin records it and a second approves it. Payees are checked against sanctions lists before paying.
+
+### Classrooms
+
+- **Only the right people get in.** Rooms are opened with short-lived signed tokens made on our server: the teacher gets a host token, enrolled students get a guest token for that one room only.
+- **Rooms can't be guessed.** Room names are random, and the lobby is on by default, so nobody can wander in.
+- **Recording only with consent.** A lesson is recorded only if the teacher turns it on and students are told. Recordings stay private to the course.
+- **When we self-host Jitsi**, we'll keep the server patched and can enable end-to-end encryption.
+
+### The website itself
+
+- **HTTPS everywhere**, with HSTS and a strict Content Security Policy, so the page only runs our own code.
+- **Protection against common web attacks:**
+  - React escapes text by default.
+  - Same-site cookies and origin checks stop cross-site requests.
+  - Every input is validated with Zod.
+- **Bot protection** on sign-up and contact forms (Cloudflare Turnstile), plus rate limits on login, sign-up, enrolment and messages.
+- **Secrets** live in Vercel's encrypted environment settings. GitHub secret scanning stops keys being committed.
+
+### Community and safeguarding
+
+- **Users can protect themselves.** Every post, profile and message has a report button, and users can block anyone.
+- **Clear rules**, enforced by moderators, with an appeal route.
+- **No private messages between adult teachers and under-18 students.** Class chat only.
+- **Moderators are trained, and their actions are recorded** in the audit log.
+
+### Running it safely
+
+- **Backups:** daily, plus point-in-time recovery. We test a restore regularly.
+- **Monitoring:** Sentry alerts on errors, and we're alerted when someone keeps failing to log in or makes a burst of payments.
+- **Audit log:** every admin and moderator action (approvals, role changes, payouts) is recorded and can't be edited.
+- **Updates:** Dependabot and CodeQL on every pull request; security fixes are applied within days.
+- **Incident plan:** who to call, how to lock things down, and how to tell affected users. GDPR requires telling the authorities within 72 hours of a data breach.
+- **Independent review:** before payments go live, an outside security review of the app and the database rules.
+
+> Security notes for contributors: never commit secrets; never turn off row-level security on a table; never trust a price, role or user id sent from the browser; and never log personal data or documents.
 
 ---
 
