@@ -212,4 +212,4 @@ Some of our users live in war zones, and a leaked name, location or document cou
 
 ## Related
 
-[GSBB-SITE](https://github.com/miqdadgithub/GSBB-SITE) · [Jitsi](https://github.com/jitsi) · [Stripe](https://stripe.com/en-it)
+[GSBB-SITE](https://github.com/miqdadgithub/GSBB-SITE) · [Shamsun in Arabic](https://62fcc4b9e685d.site123.me/) · [Jitsi](https://github.com/jitsi) · [Stripe](https://stripe.com/en-it)
