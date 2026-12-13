@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Tokens: docs/design/frontend.md §3. Blue, indigo, orange and turquoise live only inside the cloth SVGs. */
+@theme {
+  --color-ink: #141414;
+  --color-paper: #ffffff;
+  --color-soft: #f7f4ee;
+  --color-line: #ebe6dc;
+  --color-muted: #5f5a52;
+  --color-red: #b0152f;
+  --color-gold: #e3a812;
+  --color-gold-ink: #7a5600;
+  --color-gold-tint: #fdf5dd;
+  --color-gold-wash: #fffaf0;
+  --color-green: #1d6b3a;
+  --color-cream: #f3efe6;
+  --color-seat: #d7d0c2;
+
+  --font-display: var(--display);
+  --font-body: var(--body);
+
+  --radius-card: 22px;
+  --shadow-float: 0 18px 44px rgba(30, 20, 5, 0.16);
+}
+
+:root {
+  --display: var(--font-instrument-serif), serif;
+  --body: var(--font-instrument-sans), system-ui, sans-serif;
+}
+:root[dir="rtl"] {
+  --display: var(--font-reem-kufi), sans-serif;
+  --body: var(--font-noto-naskh), serif;
+}
+
+body {
+  @apply bg-paper text-ink font-body antialiased;
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto max-w-[1240px] px-5 md:px-10;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2.5 rounded-full border-[1.5px] border-ink px-[26px] py-3.5 text-base font-semibold;
+  }
+  .btn-ink {
+    @apply bg-ink text-white;
+  }
+  .eyebrow {
+    @apply text-[13px] font-semibold tracking-[0.16em] text-red uppercase rtl:text-[15px] rtl:tracking-normal;
+  }
+  /* Tatreez band: replaces a divider (§4 rule 2). */
+  .band {
+    @apply block h-[18px] bg-repeat-x;
+  }
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal rtl:font-bold;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-red;
+  }
+}

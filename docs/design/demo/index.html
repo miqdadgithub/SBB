@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<!-- Darsna homepage design demo. Self-contained: open in a browser; add ?ar to the URL for Arabic (RTL).
+     Built from logo-concepts/site.html. Sample content only. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Darsna · درسنا</title>
+<link rel="icon" href="../brand/logo/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=block">
+<style>
+:root{--ink:#141414;--mut:#5f5a52;--line:#ebe6dc;--soft:#f7f4ee;--red:#b0152f;--gold:#e3a812;--blue:#1f4fbf;--green:#1d6b3a;--max:1240px;
+  --display:'Instrument Serif',serif;--body:'Instrument Sans',system-ui,sans-serif}
+:root[dir=rtl]{--display:'Reem Kufi',sans-serif;--body:'Noto Naskh Arabic',serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.w{max-width:var(--max);margin-inline:auto;padding-inline:40px}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 26px;font-weight:600;font-size:16px;border:1.5px solid var(--ink)}
+.btn.ink{background:var(--ink);color:#fff}
+.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--red)}
+[dir=rtl] .eyebrow{letter-spacing:0;font-size:15px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0}
+[dir=rtl] h1,[dir=rtl] h2{font-weight:700}
+/* announcement */
+.ann{background:var(--ink);color:#f3efe6;font-size:14px;text-align:center;padding:9px}
+.ann b{color:var(--gold);font-weight:600}
+/* header */
+header .w{display:flex;align-items:center;gap:34px;height:84px}
+header nav{display:flex;gap:30px;margin-inline-start:auto;font-size:16px}
+header .tools{display:flex;gap:14px;align-items:center}
+header .lang{font-size:15px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+[dir=ltr] header .lang{font-family:'Noto Naskh Arabic'}
+[dir=rtl] header .lang{font-family:'Instrument Sans'}
+header .btn{padding:10px 20px;font-size:15px}
+.band{display:block;width:100%;height:18px}
+/* hero */
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-block:64px 72px}
+.hero h1{font-size:84px;line-height:.98;letter-spacing:-.01em;margin:18px 0 22px}
+[dir=rtl] .hero h1{font-size:68px;line-height:1.25}
+.hero h1 em{font-style:italic;color:var(--red)}
+[dir=rtl] .hero h1 em{font-style:normal}
+.hero p.lede{font-size:20px;line-height:1.55;color:var(--mut);max-width:34em;margin:0 0 30px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero .trust{display:flex;gap:22px;margin-top:28px;font-size:14.5px;color:var(--mut)}
+.hero .trust span::before{content:'✕';color:var(--red);font-weight:700;margin-inline-end:8px;font-size:12px}
+.stage{position:relative;height:600px}
+.disc{position:absolute;left:50%;top:60px;width:440px;height:440px;margin-left:-220px;display:grid;place-items:center;filter:drop-shadow(0 24px 40px rgba(20,10,0,.18))}
+.float{position:absolute;background:#fff;border-radius:18px;box-shadow:0 18px 44px rgba(30,20,5,.16);padding:16px 18px}
+.f1{inset-inline-start:-14px;bottom:56px;width:300px}
+.f2{inset-inline-end:-10px;top:96px;width:236px;background:#fdf5dd}
+.f1 small,.cardc small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);font-weight:600}
+[dir=rtl] .f1 small,[dir=rtl] .cardc small{letter-spacing:0;font-size:13.5px}
+.f1 b{display:block;font-size:17px;margin:4px 0 10px}
+.seats{display:flex;gap:5px}
+.seats i{width:20px;height:20px;border-radius:5px;border:1.5px solid #d7d0c2;display:block}
+.seats i.p{background:var(--ink);border-color:var(--ink)}
+.seats i.f{background:var(--gold);border-color:var(--gold)}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--mut);margin-top:9px}
+.legend .open::before{box-shadow:inset 0 0 0 1.5px #d7d0c2}
+.legend span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;background:var(--c)}
+.f2 .t{font-family:var(--display);font-size:26px;line-height:1.1}
+[dir=rtl] .f2 .t{font-size:22px;line-height:1.4}
+.f2 p{margin:8px 0 0;font-size:13.5px;color:#7a5600}
+/* impact */
+.impact{border-block:1px solid var(--line)}
+.impact .w{display:grid;grid-template-columns:repeat(4,1fr)}
+.impact div.s{padding:34px 26px;border-inline-start:1px solid var(--line)}
+.impact div.s:first-child{border-inline-start:0;padding-inline-start:0}
+.impact .n{font-family:var(--display);font-size:64px;line-height:1}
+[dir=rtl] .impact .n{font-family:'Noto Naskh Arabic';font-weight:700;font-size:56px}
+.impact .l{color:var(--mut);margin-top:8px;font-size:15.5px}
+/* section heads */
+.sec{padding-block:96px}
+.sec.soft{background:var(--soft)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:46px}
+.sh h2{font-size:58px;line-height:1.02;max-width:17em}
+[dir=rtl] .sh h2{font-size:48px;line-height:1.3}
+.sh p{max-width:30em;color:var(--mut);font-size:17.5px;line-height:1.55;margin:0}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;position:relative;overflow:hidden}
+.step .no{font-family:var(--display);font-size:90px;line-height:.8;color:var(--red)}
+[dir=rtl] .step .no{font-family:'Noto Naskh Arabic';font-weight:700;font-size:70px;line-height:1}
+.step h3{font-family:var(--body);font-weight:600;font-size:21px;margin:22px 0 8px}
+.step p{margin:0;color:var(--mut);line-height:1.55;font-size:16px}
+.step .corner{position:absolute;inset-inline-end:22px;top:26px}
+/* seat feature */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.room{background:#fff;border-radius:28px;border:1px solid var(--line);padding:36px}
+.room .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.room .grid i{aspect-ratio:1;border-radius:12px;background:var(--ink);display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px}
+.room .grid i.f{background:var(--gold);color:#3a2a00}
+.room .grid i.e{background:#fff;border:2px dashed #d9d1c2}
+.room .cap{display:flex;justify-content:space-between;margin-top:20px;font-size:14px;color:var(--mut)}
+.feature h2{font-size:54px;line-height:1.04;margin-bottom:20px}
+[dir=rtl] .feature h2{font-size:44px;line-height:1.35}
+.feature p{font-size:18px;line-height:1.6;color:var(--mut)}
+.receipt{margin-top:26px;border:1.5px dashed var(--gold);border-radius:16px;padding:18px 20px;background:#fffaf0;display:flex;gap:16px;align-items:center}
+.receipt b{font-size:17px}
+/* classes */
+.chips{display:flex;gap:10px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px}
+.chips span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.cardc{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff}
+.cardc .sw{height:150px;position:relative}
+.cardc .sw svg{width:100%;height:100%;display:block}
+.cardc .sw .lvl{position:absolute;inset-inline-start:16px;top:16px;background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.cardc .in{padding:22px 24px 24px}
+.cardc h3{font-family:var(--body);font-weight:600;font-size:21px;margin:6px 0 4px}
+.cardc .who{display:flex;gap:10px;align-items:center;color:var(--mut);font-size:14.5px;margin:12px 0 16px}
+.cardc .av{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:600;font-size:13px;color:var(--ink);position:relative}
+.cardc .av::after{content:'✓';position:absolute;inset-inline-end:-4px;bottom:-3px;width:14px;height:14px;border-radius:50%;background:var(--green);color:#fff;font-size:9px;display:grid;place-items:center}
+.cardc .foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.cardc .price{font-weight:600;font-size:17px}
+.cardc .price small{font-weight:400;color:var(--mut);font-size:13.5px;letter-spacing:0;text-transform:none}
+.cardc .seats i{width:16px;height:16px;border-radius:4px}
+/* quote */
+.quote{position:relative;color:#fff;overflow:hidden;background:#141414}
+.quote svg.bg{position:absolute;inset:0;width:100%;height:100%;opacity:.38}
+.quote .w{position:relative;padding-block:110px;display:grid;grid-template-columns:1fr 2.2fr;gap:60px;align-items:center}
+.quote blockquote{margin:0;font-family:var(--display);font-size:46px;line-height:1.18}
+[dir=rtl] .quote blockquote{font-size:38px;line-height:1.55;font-weight:500}
+.quote cite{display:block;margin-top:24px;font-style:normal;font-family:var(--body);font-size:16px;color:#d9d2c3}
+.quote .disc2{width:250px;height:250px;border-radius:50%;background:#fff;display:grid;place-items:center;justify-self:center}
+/* teach */
+.teach{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center;border:1px solid var(--line);border-radius:30px;padding:56px;position:relative;overflow:hidden}
+.teach h2{font-size:52px;line-height:1.05;margin-bottom:14px}
+[dir=rtl] .teach h2{font-size:42px;line-height:1.35}
+.teach p{color:var(--mut);font-size:17.5px;line-height:1.55;margin:0 0 26px}
+.teach ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.teach li{display:flex;gap:14px;align-items:center;font-size:16.5px;background:var(--soft);border-radius:14px;padding:14px 16px}
+.teach li b{font-family:var(--display);font-size:28px;color:var(--red);min-width:28px}
+[dir=rtl] .teach li b{font-family:'Noto Naskh Arabic'}
+/* footer */
+footer{background:var(--ink);color:#e9e4da}
+footer .w{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-block:64px 40px}
+footer h4{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8f897d;margin:0 0 14px;font-weight:600}
+[dir=rtl] footer h4{letter-spacing:0;font-size:14px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15.5px}
+footer .flock{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+footer .fm{width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center}
+footer .brand p{color:#aaa395;font-size:15px;line-height:1.6;max-width:26em}
+footer .legal{border-top:1px solid #2c2a26;padding-block:20px;font-size:13.5px;color:#8f897d;display:flex;justify-content:space-between}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs id="lib"></defs></svg>
+<div id="app"></div>
+<script>
+window.G=window.G||{};G["ReemKufi-Bold-درسنا"]={"upm": 1000, "width": 2245, "glyphs": [{"name": "alef-ar.fina", "cluster": 4, "char": "ا", "x": 0, "adv": 225, "contours": [{"d": "M65.0 0.0Q65.0 0.0 55.0 -0.5Q45.0 -1.0 35.0 -6.0Q25.0 -11.0 25.0 -23.0L25.0 -769.0L165.0 -800.0L165.0 -140.0L245.0 -140.0L245.0 0.0Z", "box": [25, -800, 245, 0], "area": 120900.0, "cw": true}]}, {"name": "dotabove-ar", "cluster": 3, "char": "ن", "x": 225, "adv": 0, "contours": [{"d": "M308.0 -435.0Q284.0 -435.0 267.0 -452.0Q250.0 -469.0 250.0 -493.0Q250.0 -517.0 267.0 -534.0Q284.0 -551.0 308.0 -551.0Q332.0 -551.0 349.0 -534.0Q366.0 -517.0 366.0 -493.0Q366.0 -469.0 349.0 -452.0Q332.0 -435.0 308.0 -435.0Z", "box": [250, -551, 366, -435], "area": 11144.0, "cw": true}]}, {"name": "behDotless-ar.medi.high", "cluster": 3, "char": "ن", "x": 225, "adv": 300, "contours": [{"d": "M325.0 0.0L325.0 -140.0L545.0 -140.0L545.0 0.0Z", "box": [325, -140, 545, 0], "area": 30800.0, "cw": true}, {"d": "M285.0 -210.0L285.0 -379.0L425.0 -410.0L425.0 -210.0Z", "box": [285, -410, 425, -210], "area": 25830.0, "cw": true}, {"d": "M205.0 0.0L205.0 -140.0L285.0 -140.0L285.0 -309.0L425.0 -340.0L425.0 -23.0Q425.0 -11.0 415.0 -6.0Q405.0 -1.0 395.0 -0.5Q385.0 0.0 385.0 0.0Z", "box": [205, -340, 425, 0], "area": 56500.0, "cw": true}]}, {"name": "seen-ar.init", "cluster": 2, "char": "س", "x": 525, "adv": 625, "contours": [{"d": "M505.0 0.0L505.0 -140.0L585.0 -140.0L585.0 -309.0L725.0 -340.0L725.0 -140.0L785.0 -140.0L785.0 -309.0L925.0 -340.0L925.0 -140.0L985.0 -140.0L985.0 -309.0L1125.0 -340.0L1125.0 -23.0Q1125.0 -11.0 1115.0 -6.0Q1105.0 -1.0 1095.0 -0.5Q1085.0 0.0 1085.0 0.0Z", "box": [505, -340, 1125, 0], "area": 164160.0, "cw": true}]}, {"name": "reh-ar.isol", "cluster": 1, "char": "ر", "x": 1150, "adv": 225, "contours": [{"d": "M1065.0 150.0Q1109.0 162.0 1137.5 159.0Q1166.0 156.0 1182.0 142.0Q1198.0 128.0 1204.0 106.5Q1210.0 85.0 1210.0 60.0L1210.0 -309.0L1350.0 -340.0L1350.0 60.0Q1350.0 113.0 1327.5 146.5Q1305.0 180.0 1269.0 195.5Q1233.0 211.0 1193.5 210.0Q1154.0 209.0 1119.5 193.5Q1085.0 178.0 1065.0 150.0Z", "box": [1065, -340, 1350, 211], "area": 77571.0, "cw": true}]}, {"name": "dal-ar.isol", "cluster": 0, "char": "د", "x": 1375, "adv": 870, "contours": [{"d": "M1400.0 0.0L1484.0 -140.0L2080.0 -140.0Q2081.0 -167.0 2063.5 -183.5Q2046.0 -200.0 1990.0 -200.0L1510.0 -200.0L1666.0 -460.0L1676.0 -453.0L1624.0 -340.0L1990.0 -340.0Q2064.0 -340.0 2109.0 -319.0Q2154.0 -298.0 2177.5 -263.0Q2201.0 -228.0 2210.0 -186.0Q2219.0 -144.0 2219.5 -101.5Q2220.0 -59.0 2220.0 -23.0Q2220.0 -11.0 2210.0 -6.0Q2200.0 -1.0 2190.0 -0.5Q2180.0 0.0 2180.0 0.0Z", "box": [1400, -460, 2220, 0], "area": 205268.5, "cw": true}]}]}
+
+</script>
+<script>
+window.G=window.G||{};G["ReemKufi-Bold-DARSNA"]={"upm": 1000, "width": 4235, "glyphs": [{"name": "D", "cluster": 0, "char": "D", "x": 0, "adv": 721, "contours": [{"d": "M95.0 0.0L95.0 -736.0L315.0 -736.0Q426.0 -736.0 504.0 -703.0Q582.0 -670.0 629.5 -615.0Q677.0 -560.0 699.0 -492.0Q721.0 -424.0 721.0 -355.0Q721.0 -273.0 691.5 -207.5Q662.0 -142.0 611.0 -95.5Q560.0 -49.0 493.0 -24.5Q426.0 0.0 351.0 0.0Z", "box": [95, -736, 721, 0], "area": 408090.5, "cw": true}, {"d": "M240.0 -140.0L326.0 -140.0Q400.0 -140.0 455.0 -165.5Q510.0 -191.0 540.5 -241.0Q571.0 -291.0 571.0 -365.0Q571.0 -437.0 547.5 -482.5Q524.0 -528.0 489.5 -553.0Q455.0 -578.0 419.0 -587.5Q383.0 -597.0 358.0 -597.0L240.0 -597.0Z", "box": [240, -597, 571, -140], "area": 133199.5, "cw": false}]}, {"name": "A", "cluster": 1, "char": "A", "x": 721, "adv": 696, "contours": [{"d": "M733.0 0.0L1065.0 -765.0L1073.0 -765.0L1405.0 0.0L1237.0 0.0L1025.0 -538.0L1130.0 -610.0L876.0 0.0Z", "box": [733, -765, 1405, 0], "area": 185872.0, "cw": true}, {"d": "M960.0 -266.0L1181.0 -266.0L1232.0 -144.0L915.0 -144.0Z", "box": [915, -266, 1232, -144], "area": 32818.0, "cw": true}]}, {"name": "R", "cluster": 2, "char": "R", "x": 1417, "adv": 686, "contours": [{"d": "M1735.0 -736.0Q1828.0 -736.0 1892.0 -705.5Q1956.0 -675.0 1989.5 -619.5Q2023.0 -564.0 2023.0 -488.0Q2023.0 -443.0 2009.5 -398.0Q1996.0 -353.0 1965.5 -316.0Q1935.0 -279.0 1885.0 -256.5Q1835.0 -234.0 1761.0 -234.0L1657.0 -234.0L1657.0 0.0L1512.0 0.0L1512.0 -736.0Z", "box": [1512, -736, 2023, 0], "area": 267062.5, "cw": true}, {"d": "M1760.0 -374.0Q1804.0 -374.0 1828.5 -392.5Q1853.0 -411.0 1863.0 -436.5Q1873.0 -462.0 1873.0 -483.0Q1873.0 -495.0 1869.5 -513.5Q1866.0 -532.0 1855.0 -551.0Q1844.0 -570.0 1821.5 -583.0Q1799.0 -596.0 1761.0 -596.0L1657.0 -596.0L1657.0 -374.0Z", "box": [1657, -596, 1873, -374], "area": 43643.0, "cw": false}, {"d": "M1896.0 -284.0L2078.0 0.0L1909.0 0.0L1723.0 -280.0Z", "box": [1723, -284, 2078, 0], "area": 48590.0, "cw": true}]}, {"name": "S", "cluster": 3, "char": "S", "x": 2103, "adv": 583, "contours": [{"d": "M2591.0 -558.0Q2549.0 -581.0 2505.5 -596.0Q2462.0 -611.0 2424.0 -611.0Q2377.0 -611.0 2350.0 -592.0Q2323.0 -573.0 2323.0 -535.0Q2323.0 -509.0 2343.5 -488.5Q2364.0 -468.0 2396.5 -452.0Q2429.0 -436.0 2464.0 -423.0Q2507.0 -407.0 2547.0 -382.5Q2587.0 -358.0 2613.0 -315.5Q2639.0 -273.0 2639.0 -203.0Q2639.0 -147.0 2610.0 -99.0Q2581.0 -51.0 2525.0 -21.5Q2469.0 8.0 2387.0 8.0Q2324.0 8.0 2258.5 -11.0Q2193.0 -30.0 2135.0 -71.0L2199.0 -184.0Q2237.0 -156.0 2286.0 -138.0Q2335.0 -120.0 2374.0 -120.0Q2400.0 -120.0 2426.5 -127.5Q2453.0 -135.0 2470.5 -153.0Q2488.0 -171.0 2488.0 -203.0Q2488.0 -225.0 2473.5 -243.0Q2459.0 -261.0 2434.5 -276.0Q2410.0 -291.0 2381.0 -302.0Q2347.0 -315.0 2311.0 -332.0Q2275.0 -349.0 2243.5 -373.5Q2212.0 -398.0 2192.5 -434.5Q2173.0 -471.0 2173.0 -524.0Q2173.0 -588.0 2201.5 -635.0Q2230.0 -682.0 2282.0 -709.5Q2334.0 -737.0 2402.0 -740.0Q2491.0 -740.0 2546.5 -719.0Q2602.0 -698.0 2646.0 -669.0Z", "box": [2135, -740, 2646, 8], "area": 204477.5, "cw": true}]}, {"name": "N", "cluster": 4, "char": "N", "x": 2686, "adv": 853, "contours": [{"d": "M3440.0 30.0L2882.0 -474.0L2925.0 -450.0L2928.0 0.0L2781.0 0.0L2781.0 -765.0L2787.0 -765.0L3333.0 -263.0L3301.0 -277.0L3298.0 -736.0L3444.0 -736.0L3444.0 30.0Z", "box": [2781, -765, 3444, 30], "area": 279315.5, "cw": true}]}, {"name": "A", "cluster": 5, "char": "A", "x": 3539, "adv": 696, "contours": [{"d": "M3551.0 0.0L3883.0 -765.0L3891.0 -765.0L4223.0 0.0L4055.0 0.0L3843.0 -538.0L3948.0 -610.0L3694.0 0.0Z", "box": [3551, -765, 4223, 0], "area": 185872.0, "cw": true}, {"d": "M3778.0 -266.0L3999.0 -266.0L4050.0 -144.0L3733.0 -144.0Z", "box": [3733, -266, 4050, -144], "area": 32818.0, "cw": true}]}]}
+
+</script>
+<script>
+// Helpers over the glyph data made by tools/glyphs.py (window.G[key]).
+// Font units: 1000 per em, y up is negative (SVG orientation), baseline at y = 0.
+
+// Split each glyph into its body (letter shape, holes kept) and its dots.
+function parts(key) {
+  const d = G[key];
+  return d.glyphs.map((g, i) => {
+    const cs = g.contours;
+    const inside = (a, b) => a.box[0] >= b.box[0] - 5 && a.box[2] <= b.box[2] + 5 && a.box[1] >= b.box[1] - 5 && a.box[3] <= b.box[3] + 5;
+    const maxA = Math.max(...cs.map(c => c.area));
+    const dots = [], body = [];
+    for (const c of cs) {
+      const contained = cs.some(o => o !== c && o.area > c.area && inside(c, o));
+      const small = c.area < maxA * 0.35 || (cs.length === 1 && c.area < 30000);
+      const high = c.box[3] < -300; // sits above the letter body
+      if (!contained && small && high) dots.push(c); else body.push(c);
+    }
+    const box = cs.reduce((b, c) => [Math.min(b[0], c.box[0]), Math.min(b[1], c.box[1]), Math.max(b[2], c.box[2]), Math.max(b[3], c.box[3])], [1e9, 1e9, -1e9, -1e9]);
+    return { i, char: g.char, name: g.name, body: body.map(c => c.d).join(''), bodyBox: bbox(body), dots, box };
+  });
+}
+function bbox(cs) {
+  return cs.reduce((b, c) => [Math.min(b[0], c.box[0]), Math.min(b[1], c.box[1]), Math.max(b[2], c.box[2]), Math.max(b[3], c.box[3])], [1e9, 1e9, -1e9, -1e9]);
+}
+// letters that share a character (a glyph and its separate dot glyph) merged per character index
+function letters(key) {
+  const ps = parts(key), by = new Map();
+  for (const p of ps) {
+    const k = G[key].glyphs[p.i].cluster;
+    if (!by.has(k)) by.set(k, { char: p.char, body: '', dots: [], boxes: [] });
+    const L = by.get(k);
+    L.body += p.body; L.dots.push(...p.dots); if (p.body) L.boxes.push(p.bodyBox);
+  }
+  for (const L of by.values()) L.box = L.boxes.reduce((b, c) => [Math.min(b[0], c[0]), Math.min(b[1], c[1]), Math.max(b[2], c[2]), Math.max(b[3], c[3])], [1e9, 1e9, -1e9, -1e9]);
+  return [...by.values()]; // logical order: first character first
+}
+function wordBox(key) {
+  return bbox(G[key].glyphs.flatMap(g => g.contours));
+}
+// Find the upward strokes (teeth, stems) of a shape: x centres of columns that reach near its top.
+function teeth(d, box, depth = 120) {
+  const k = 0.25, pad = 4, W = Math.ceil((box[2] - box[0]) * k) + pad * 2, H = Math.ceil((box[3] - box[1]) * k) + pad * 2;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  g.setTransform(k, 0, 0, k, pad - box[0] * k, pad - box[1] * k);
+  g.fill(new Path2D(d));
+  const px = g.getImageData(0, 0, W, H).data, top = [];
+  for (let x = 0; x < W; x++) { let t = -1; for (let y = 0; y < H; y++) if (px[(y * W + x) * 4 + 3] > 128) { t = y; break; } top.push(t); }
+  const lim = pad + depth * k, runs = []; let s = -1;
+  for (let x = 0; x <= W; x++) {
+    const hit = x < W && top[x] >= 0 && top[x] <= lim;
+    if (hit && s < 0) s = x; if (!hit && s >= 0) { runs.push([s, x - 1]); s = -1; }
+  }
+  return runs.map(([a, b]) => ({ x: box[0] + ((a + b) / 2 - pad) / k, w: (b - a + 1) / k, top: box[1] + (Math.min(...top.slice(a, b + 1)) - pad) / k }));
+}
+
+</script>
+<script>
+// Cloth library: African wax-print and Palestinian tatreez fills as SVG patterns.
+// cloth(prefix, scale) returns <pattern>/<filter> defs; reference them as url(#<prefix>-<name>).
+
+const C = {red: '#b0152f', red2: '#d6304a', green: '#1d6b3a', blue: '#1f4fbf', indigo: '#1b2a6b', gold: '#e3a812',
+  saffron: '#f2b632', orange: '#e0661f', turq: '#2bb3a6', black: '#141414', cream: '#fbf4e4', linen: '#efe4cc', magenta: '#a3195b'};
+
+// a cross-stitch motif from a text grid: X = main thread, O = second thread, . = cloth
+function xs(rows, ox, oy, cell, main, second, sw) {
+  let a = '', b = '';
+  rows.forEach((r, j) => [...r].forEach((ch, i) => {
+    if (ch === '.') return;
+    const x = ox + i * cell, y = oy + j * cell, p = cell * .14, q = cell - p;
+    const d = `M${x + p} ${y + p}L${x + q} ${y + q}M${x + q} ${y + p}L${x + p} ${y + q}`;
+    if (ch === 'X') a += d; else b += d;
+  }));
+  return `<path d="${a}" stroke="${main}" stroke-width="${sw}" stroke-linecap="round" fill="none"/>` + (b ? `<path d="${b}" stroke="${second}" stroke-width="${sw}" stroke-linecap="round" fill="none"/>` : '');
+}
+const STAR = ['.....X.....', '....XXX....', '.X.XX.XX.X.', '..XX...XX..', '.XX..O..XX.', 'XX..OOO..XX', '.XX..O..XX.', '..XX...XX..', '.X.XX.XX.X.', '....XXX....', '.....X.....'];
+const DIAMOND = ['..X..', '.XOX.', 'XO.OX', '.XOX.', '..X..'];
+const CYPRESS = ['..X..', '.XXX.', 'XXOXX', '.XXX.', 'XXOXX', '.XXX.', '..O..'];
+
+function cloth(P, s = 1) {
+  const T = `patternTransform="scale(${s})"`;
+  return `
+  <pattern id="${P}-zig" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="scale(${s}) rotate(-12)">
+    <rect width="56" height="56" fill="${C.blue}"/>
+    <path d="M0 14 L14 2 L28 14 L42 2 L56 14" fill="none" stroke="${C.gold}" stroke-width="6"/>
+    <path d="M0 42 L14 30 L28 42 L42 30 L56 42" fill="none" stroke="${C.black}" stroke-width="6"/>
+    <circle cx="14" cy="22" r="4.2" fill="${C.turq}"/><circle cx="42" cy="22" r="4.2" fill="${C.cream}"/>
+    <circle cx="0" cy="50" r="2.6" fill="${C.gold}"/><circle cx="28" cy="50" r="2.6" fill="${C.gold}"/><circle cx="56" cy="50" r="2.6" fill="${C.gold}"/>
+  </pattern>
+  <pattern id="${P}-eye" width="64" height="64" patternUnits="userSpaceOnUse" ${T}>
+    <rect width="64" height="64" fill="${C.indigo}"/>
+    <g fill="none"><circle cx="16" cy="16" r="13" stroke="${C.orange}" stroke-width="5"/><circle cx="16" cy="16" r="6" stroke="${C.cream}" stroke-width="3"/>
+    <circle cx="48" cy="48" r="13" stroke="${C.orange}" stroke-width="5"/><circle cx="48" cy="48" r="6" stroke="${C.cream}" stroke-width="3"/></g>
+    <circle cx="16" cy="16" r="2" fill="${C.gold}"/><circle cx="48" cy="48" r="2" fill="${C.gold}"/>
+    <path d="M40 8 l8 8 l8 -8 M8 40 l8 8 l8 -8" stroke="${C.turq}" stroke-width="3" fill="none"/>
+  </pattern>
+  <pattern id="${P}-leaf" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="scale(${s}) rotate(20)">
+    <rect width="60" height="60" fill="${C.green}"/>
+    <g fill="${C.saffron}"><ellipse cx="15" cy="15" rx="5" ry="13" transform="rotate(35 15 15)"/><ellipse cx="45" cy="45" rx="5" ry="13" transform="rotate(-35 45 45)"/></g>
+    <g fill="${C.black}"><circle cx="45" cy="13" r="4"/><circle cx="15" cy="45" r="4"/></g>
+    <g fill="${C.cream}"><circle cx="45" cy="13" r="1.6"/><circle cx="15" cy="45" r="1.6"/></g>
+  </pattern>
+  <pattern id="${P}-fan" width="48" height="40" patternUnits="userSpaceOnUse" ${T}>
+    <rect width="48" height="40" fill="${C.saffron}"/>
+    <g fill="none" stroke="${C.black}" stroke-width="3.4"><path d="M0 20 A12 12 0 0 1 24 20 A12 12 0 0 1 48 20"/><path d="M5 20 A7 7 0 0 1 19 20 M29 20 A7 7 0 0 1 43 20"/>
+    <path d="M-12 40 A12 12 0 0 1 12 40 A12 12 0 0 1 36 40 A12 12 0 0 1 60 40"/></g>
+    <g fill="${C.red}"><circle cx="12" cy="20" r="2.4"/><circle cx="36" cy="20" r="2.4"/><circle cx="0" cy="40" r="2.4"/><circle cx="24" cy="40" r="2.4"/><circle cx="48" cy="40" r="2.4"/></g>
+  </pattern>
+  <pattern id="${P}-tat" width="120" height="120" patternUnits="userSpaceOnUse" ${T}>
+    <rect width="120" height="120" fill="${C.linen}"/>
+    ${xs(STAR, 5, 5, 10, C.red, C.green, 2.4)}
+    ${[[-25, -25], [95, -25], [-25, 95], [95, 95]].map(([x, y]) => xs(DIAMOND, x, y, 10, C.red, C.gold, 2.2)).join('')}
+  </pattern>
+  <pattern id="${P}-tatk" width="120" height="120" patternUnits="userSpaceOnUse" ${T}>
+    <rect width="120" height="120" fill="${C.black}"/>
+    ${xs(STAR, 5, 5, 10, C.red2, C.gold, 2.6)}
+    ${[[-17.5, -24.5], [102.5, -24.5], [-17.5, 95.5], [102.5, 95.5]].map(([x, y]) => xs(CYPRESS, x, y, 7, C.green, C.magenta, 2)).join('')}
+  </pattern>
+  <pattern id="${P}-weave" width="6" height="6" patternUnits="userSpaceOnUse">
+    <rect width="6" height="6" fill="${C.linen}"/><path d="M0 1.5H6M0 4.5H6" stroke="#e2d4b6" stroke-width=".9"/><path d="M1.5 0V6M4.5 0V6" stroke="#e8dcc2" stroke-width=".7"/>
+  </pattern>
+  <filter id="${P}-grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/>
+    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 0"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+    <feBlend in="SourceGraphic" mode="multiply"/>
+  </filter>`;
+}
+
+</script>
+<script>
+// Darsna / درسنا: the bilingual mark, built from real glyph outlines (Reem Kufi Bold, Arabic + Latin).
+// Needs: data/ReemKufi-Bold-درسنا.js, data/ReemKufi-Bold-DARSNA.js, glyph.js, cloth.js (for xs and STAR).
+//
+// The logo is a system of three sizes, all drawn on the same idea (a tatreez star inside a printed hem):
+//   mark(r)     full medallion, words around the square       use at 120 px and up
+//   compact(r)  hem + star, no words                          use from 24 to 120 px (headers, avatars)
+//   pixel(n)    the star drawn pixel by pixel, 1 stitch = 1 px  16 and 32 px (favicons)
+
+const AR = 'ReemKufi-Bold-درسنا', EN = 'ReemKufi-Bold-DARSNA';
+const INK = '#141414', RED = '#b0152f', GOLD = '#e3a812', BLUE = '#1f4fbf', GREEN = '#1d6b3a';
+const WAX = [BLUE, GOLD, RED, GREEN];
+const AW = G[AR].width, ES = AW / G[EN].width; // English is scaled to the Arabic word's length
+
+const star8 = (cx, cy, r, fill, inner) => `<g transform="translate(${cx} ${cy})"><rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" fill="${fill}"/><rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" fill="${fill}" transform="rotate(45)"/>${inner ? `<circle r="${r*.4}" fill="${inner}"/>` : ''}</g>`;
+const P = (a, R) => `${(Math.sin(a) * R).toFixed(3)} ${(-Math.cos(a) * R).toFixed(3)}`;
+
+// Arabic word, baseline at y=0, from x=0 to AW. نا ("our") in red, the ن dot a gold star.
+function wordAr({ink = INK, ours = RED, gold = GOLD, inner = RED} = {}) {
+  let s = '';
+  for (const L of letters(AR)) {
+    s += `<path d="${L.body}" fill="${'نا'.includes(L.char) ? ours : ink}"/>`;
+    for (const d of L.dots) s += star8((d.box[0] + d.box[2]) / 2, (d.box[1] + d.box[3]) / 2 - 10, 60, gold, inner);
+  }
+  return s;
+}
+// English word scaled to the same length; "NA" mirrors نا in red
+function wordEn({ink = INK, ours = RED, scale = ES} = {}) {
+  let s = '';
+  G[EN].glyphs.forEach((g, i) => s += `<path d="${g.contours.map(c => c.d).join('')}" fill="${i >= 4 ? ours : ink}"/>`);
+  return `<g transform="scale(${scale})">${s}</g>`;
+}
+
+const DEPTH = 800, GAP = 70, H = (AW + DEPTH + GAP) / 2;
+// Arabic on the bottom and top sides, English on the left and right: the scripts run in
+// opposite directions and meet at every corner.
+function square(o = {}) {
+  const ar = wordAr(o), en = wordEn(o);
+  let s = '';
+  for (let k = 0; k < 4; k++) s += `<g transform="rotate(${k * 90}) translate(${-H} ${H})">${k % 2 ? en : ar}</g>`;
+  return s;
+}
+
+// printed hem: a band of sawtooth triangles in wax-print colours between two hairlines
+function hem(r, n, R1, R2, {cols = WAX, line = INK, lw = .006, mono = null} = {}) {
+  let s = mono ? '' : `<path d="M0 ${-R1 * r}A${R1 * r} ${R1 * r} 0 1 1 0 ${R1 * r}A${R1 * r} ${R1 * r} 0 1 1 0 ${-R1 * r}ZM0 ${-R2 * r}A${R2 * r} ${R2 * r} 0 1 0 0 ${R2 * r}A${R2 * r} ${R2 * r} 0 1 0 0 ${-R2 * r}Z" fill="${line}"/>`;
+  for (let i = 0; i < n; i++) {
+    const a0 = i / n * Math.PI * 2, a1 = (i + 1) / n * Math.PI * 2, am = (a0 + a1) / 2;
+    s += `<path d="M${P(a0, R1 * r)}A${R1 * r} ${R1 * r} 0 0 1 ${P(a1, R1 * r)}L${P(am, R2 * r)}Z" fill="${mono || cols[i % cols.length]}"/>`;
+  }
+  s += `<circle r="${R1 * r}" fill="none" stroke="${mono || line}" stroke-width="${lw * r}"/><circle r="${R2 * r}" fill="none" stroke="${mono || line}" stroke-width="${lw * r}"/>`;
+  return s;
+}
+// a ring of cross-stitches
+function stitchRing(r, R, n, c, col, w) {
+  let x = '';
+  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, cx = Math.sin(a) * R * r, cy = -Math.cos(a) * R * r; x += `M${cx - c * r} ${cy - c * r}L${cx + c * r} ${cy + c * r}M${cx + c * r} ${cy - c * r}L${cx - c * r} ${cy + c * r}`; }
+  return `<path d="${x}" stroke="${col}" stroke-width="${w * r}" stroke-linecap="round"/>`;
+}
+// the tatreez star, centred; stitched (crosses) or solid (pixels)
+function star(c, {main = RED, second = GOLD, solid = false} = {}) {
+  const n = STAR.length, o = -n * c / 2;
+  if (!solid) return `<g transform="translate(${o} ${o})">${xs(STAR, 0, 0, c, main, second, c * .32)}</g>`;
+  let a = '', b = '';
+  STAR.forEach((row, j) => [...row].forEach((ch, i) => { const d = `M${o + i * c} ${o + j * c}h${c}v${c}h${-c}Z`; if (ch === 'X') a += d; else if (ch === 'O') b += d; }));
+  return `<path d="${a}" fill="${main}"/><path d="${b}" fill="${second}"/>`;
+}
+
+// FULL MARK, radius r
+function mark(r, {mono = null, hole = '#fff'} = {}) {
+  const K = r * .7 / Math.hypot(H, H + 230);
+  const o = mono ? {ink: mono, ours: mono, gold: mono, inner: hole} : {};
+  let s = '';
+  s += hem(r, 56, .995, .93, {mono});
+  s += stitchRing(r, .885, 100, .0105, mono || RED, .0065);
+  s += `<g transform="scale(${K})">${square(o)}</g>`;
+  // where the two scripts meet: a small stitched diamond at each corner
+  for (let k = 0; k < 4; k++) {
+    const a = Math.PI / 4 + k * Math.PI / 2, d = r * .78, c = r * .0145;
+    s += `<g transform="translate(${Math.sin(a) * d - 2.5 * c} ${-Math.cos(a) * d - 2.5 * c})">${xs(DIAMOND, 0, 0, c, mono || RED, mono || GOLD, c * .34)}</g>`;
+  }
+  s += star(r * .03, mono ? {main: mono, second: mono} : {});
+  return s;
+}
+// COMPACT MARK, radius r: the hem and the star only, bolder, for 24-120 px
+function compact(r, {mono = null} = {}) {
+  let s = hem(r, 16, .99, .8, {mono, lw: .02});
+  s += star(r * .118, {solid: true, main: mono || RED, second: mono || GOLD});
+  return s;
+}
+// PIXEL MARK for favicons: n = 16 or 32 px, the star with 1 stitch = 1 or 2 px
+function pixel(n) {
+  const c = n === 16 ? 1 : 2, off = n === 16 ? 2 : 5;
+  let s = `<g transform="translate(${off + STAR.length * c / 2} ${off + STAR.length * c / 2})">${star(c, {solid: true})}</g>`;
+  return s;
+}
+
+// horizontal bilingual wordmark, height h (Arabic alef). enFirst puts English on the left.
+function wordmark(h, {ink = INK, ours = RED, gold = GOLD, divider = '#d8d0c0', enFirst = false, gap = 280} = {}) {
+  const k = h / 800;
+  const ar = `<g>${wordAr({ink, ours, gold})}</g>`;
+  const enW = G[EN].width * ES * 1.1;
+  const en = `<g>${wordEn({ink, ours, scale: ES * 1.1})}</g>`;
+  const first = enFirst ? en : ar, second = enFirst ? ar : en, w1 = enFirst ? enW : AW, w2 = enFirst ? AW : enW;
+  return {w: (w1 + gap * 2 + w2) * k, html: `<g transform="scale(${k})">${first}<path d="M${w1 + gap} -760V120" stroke="${divider}" stroke-width="${18}"/><g transform="translate(${w1 + gap * 2} 0)">${second}</g></g>`};
+}
+
+</script>
+<script>
+const AR_PAGE = location.search.includes('ar');
+document.documentElement.dir = AR_PAGE ? 'rtl' : 'ltr';
+document.documentElement.lang = AR_PAGE ? 'ar' : 'en';
+document.getElementById('lib').innerHTML = cloth('w', .9) + cloth('q', 1.3);
+
+const n = v => AR_PAGE ? String(v).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : v;
+const T = AR_PAGE ? {
+  ann: 'مقاعد مجانية متاحة الآن لطلاب غزة والسودان · <b>اطلب مقعدك</b>',
+  nav: ['الصفوف', 'المجتمع', 'رسالتنا', 'كيف نعمل'], lang: 'English', signin: 'دخول', join: 'انضم',
+  eyebrow: 'دروس مباشرة · عربي، إنجليزي، إيطالي',
+  h1: 'تعلّم شيئاً،<br><em>وافتح مقعداً</em> لغيرك.',
+  lede: 'دروس حيّة مع معلمين موثوقين، في اللغات والمواد المدرسية والجامعية والمهارات. جزء من كل رسوم يفتح مقعداً مجانياً لطالب في غزة أو السودان، في الصف نفسه.',
+  cta1: 'ابحث عن صف', cta2: 'كيف تُفتح المقاعد المجانية',
+  trust: ['معلمون موثوقون', 'لا تدفع إلا عند تأكيد الصف', 'لا شيء للتثبيت'],
+  f1s: 'يبدأ ١٢ كانون الثاني', f1b: 'الإيطالية A2: الحياة اليومية', paid: 'مدفوع', free: 'مجاني', open: 'متاح',
+  f2t: '٥ دروس مجانية فُتحت في غزة', f2p: 'من مقعدك في صف الإيطالية',
+  stats: [['٢٬٤٨٠', 'درساً عُلِّم'], ['٣١٦', 'مقعداً مجانياً فُتح'], ['٥٨', 'معلماً موثوقاً'], ['١٤', 'بلداً']],
+  howE: 'كيف نعمل', howH: 'صف واحد، ونوعان من المقاعد.', howP: 'الطلاب القادرون على الدفع والطلاب على مقاعد مجانية يتعلمون معاً، مع المعلم نفسه، في الغرفة نفسها.',
+  steps: [['اختر صفاً', 'تصفّح الصفوف على لوحة المجتمع: كل صف بمعلم موثوق، وخطة درس بدرس، وموعد ثابت.'],
+          ['احجز مقعدك', 'احفظ بطاقتك. لا تُخصم الرسوم إلا حين يكتمل الحد الأدنى للصف. إن لم يكتمل، لا يدفع أحد شيئاً.'],
+          ['تعلّموا معاً', 'ادخل من صفحة الصف قبل البدء بعشر دقائق. صوت خفيف للاتصالات الضعيفة، ولا شيء للتثبيت.']],
+  feE: 'المقعد المجاني', feH: 'كل مقعد مدفوع يفتح مقعداً آخر.', feP: 'تدفع ثمن مقعدك ومساهمة صغيرة في صندوق المقاعد المجانية. يتقاضى المعلم المبلغ نفسه عن كل طالب، مدفوعاً كان أم مجانياً. ونحسب ما فعلته أموالك بالدروس التي عُلِّمت فعلاً.',
+  rc: 'إيصال الأثر', rcb: 'مقعدك فتح ٥ دروس مجانية لطالب في غزة.', room: ['٦ مدفوع', '٣ مجاني', 'مقعد متاح'],
+  clE: 'الصفوف', clH: 'صفوف تبدأ قريباً', chips: ['الكل', 'اللغات', 'العلوم', 'المهارات'],
+  cards: [['ج', 'A2', 'الإيطالية A2: الحياة اليومية', 'جوليا ر.', 'الثلاثاء والخميس · ١٨:٠٠', '٤٠ €', 'zig', 7, 3],
+          ['س', 'B1', 'فيزياء: الحركة والطاقة', 'د. سامي ح.', 'الأحد · ١٧:٠٠', '٣٥ €', 'tat', 5, 4],
+          ['أ', 'مبتدئ', 'البرمجة الأولى بلغة بايثون', 'أمينة ك.', 'السبت · ١٥:٠٠', '٤٥ €', 'eye', 4, 2]],
+  per: 'أو مقعد مجاني', seatsLeft: 'مقاعد متبقية',
+  q: '«لم أتوقف عن الدراسة. صرت أدرس الفيزياء مساء كل أحد مع طلاب من ستة بلدان، ولا أحد يعرف من دفع ومن لم يدفع.»',
+  qc: 'لينا، ١٧ عاماً، غزة · فيزياء B1 (نص تجريبي)',
+  tH: 'علِّم مع درسنا', tP: 'المعلمون طلاب تقدّموا وقُبلوا. تحصل على شارة التحقق، وأجر ثابت عن كل طالب، ودفعة شهرية تصلك أينما كنت.', tC: 'قدِّم طلبك للتدريس',
+  tL: [['١', 'قدّم شهاداتك وخبرتك وعينة قصيرة'], ['٢', 'مراجعة خلال ٧ أيام عادة'], ['٣', 'اقترح صفاً، وابدأ التدريس']],
+  foot: 'درسنا: دروس حيّة مع معلمين موثوقين، حيث يفتح كل مقعد مدفوع مقعداً مجانياً لطالب في غزة أو السودان.',
+  fh: ['تعلّم', 'المجتمع', 'عن درسنا'], fl: [['الصفوف', 'المقاعد المجانية', 'كيف نعمل'], ['لوحة الصفوف', 'المعلمون', 'النقاشات'], ['رسالتنا', 'الشركاء', 'الخصوصية']],
+  legal: ['© ٢٠٢٧ درسنا · مبادرة من طلاب غزة بلا حدود', 'English · العربية · Italiano'],
+} : {
+  ann: 'Free seats are open now for students in Gaza and Sudan · <b>Request a seat</b>',
+  nav: ['Classes', 'Community', 'Mission', 'How it works'], lang: 'العربية', signin: 'Sign in', join: 'Join',
+  eyebrow: 'Live online classes · Arabic, English, Italian',
+  h1: 'Learn something.<br><em>Open a seat</em> for someone else.',
+  lede: 'Live classes with verified teachers, in languages, school and university subjects, and skills. Part of every fee opens a free seat for a student in Gaza or Sudan, in the same classroom.',
+  cta1: 'Find a class', cta2: 'How free seats work',
+  trust: ['Verified teachers', 'Pay only when the class is confirmed', 'Nothing to install'],
+  f1s: 'Starts 12 January', f1b: 'Italian A2: everyday Italian', paid: 'Paid', free: 'Free', open: 'Open',
+  f2t: '5 free lessons opened in Gaza', f2p: 'from your seat in Italian A2',
+  stats: [['2,480', 'lessons taught'], ['316', 'free seats opened'], ['58', 'verified teachers'], ['14', 'countries']],
+  howE: 'How it works', howH: 'One classroom. Two kinds of seat.', howP: 'Students who can pay and students on free seats learn together, with the same teacher, in the same room.',
+  steps: [['Choose a class', 'Browse the board: every class has a verified teacher, a lesson-by-lesson plan and a fixed time.'],
+          ['Reserve your seat', 'Save a card. You’re only charged once the class reaches its minimum. If it doesn’t, nobody pays.'],
+          ['Learn together', 'Join from the class page ten minutes before. Audio-only mode for weak connections, nothing to install.']],
+  feE: 'The free seat', feH: 'Every paid seat opens another.', feP: 'You pay for your seat plus a small contribution to the free-seat fund. Teachers earn the same for every student, paid or free. And we count what your money did in lessons actually taught.',
+  rc: 'Impact receipt', rcb: 'Your seat opened 5 free lessons for a student in Gaza.', room: ['6 paid', '3 free', '1 open seat'],
+  clE: 'Classes', clH: 'Starting soon', chips: ['All', 'Languages', 'Sciences', 'Skills'],
+  cards: [['G', 'A2', 'Italian A2: everyday Italian', 'Giulia R.', 'Tue & Thu · 18:00 CET', '€40', 'zig', 7, 3],
+          ['S', 'B1', 'Physics: motion and energy', 'Dr Sami H.', 'Sundays · 17:00 CET', '€35', 'tat', 5, 4],
+          ['A', 'Beginner', 'First steps in Python', 'Amina K.', 'Saturdays · 15:00 CET', '€45', 'eye', 4, 2]],
+  per: 'or a free seat', seatsLeft: 'seats left',
+  q: '“I never stopped studying. Every Sunday evening I do physics with students from six countries, and nobody knows who paid and who didn’t.”',
+  qc: 'Lina, 17, Gaza · Physics B1 (sample text)',
+  tH: 'Teach with Darsna', tP: 'Teachers are students who applied and were approved. You get a verified badge, a fixed amount for every student, and a monthly payout that reaches you wherever you are.', tC: 'Apply to teach',
+  tL: [['1', 'Send certificates, experience and a short sample'], ['2', 'Reviewed, usually within 7 days'], ['3', 'Propose a class and start teaching']],
+  foot: 'Darsna: live classes with verified teachers, where every paid seat opens a free one for a student in Gaza or Sudan.',
+  fh: ['Learn', 'Community', 'About'], fl: [['Classes', 'Free seats', 'How it works'], ['Class board', 'Teachers', 'Discussions'], ['Mission', 'Partners', 'Privacy']],
+  legal: ['© 2027 Darsna · an initiative of Gaza Students Beyond Borders', 'English · العربية · Italiano'],
+};
+
+// pieces drawn with the logo library
+const svgOf = (vb, inner, attrs = '') => `<svg viewBox="${vb}" ${attrs}>${inner}</svg>`;
+function headerLogo() {
+  const w = wordmark(30, {enFirst: true}), m = 26, g = 16, W = m * 2 + g + w.w;
+  const inner = !AR_PAGE ? `<g transform="translate(${m} -12) scale(${m})">${compact(1)}</g><g transform="translate(${m * 2 + g} 0)">${w.html}</g>`
+                         : `${w.html}<g transform="translate(${w.w + g + m} -12) scale(${m})">${compact(1)}</g>`;
+  return svgOf(`-2 -40 ${W + 4} 56`, inner, `height="50" width="${(W + 4) * 50 / 56}"`);
+}
+function band(colA = RED, colB = GREEN) {
+  let s = ''; for (let x = 6; x < 2000; x += 30) s += xs(['.X.', 'XOX', '.X.'], x, 2, 4.6, colA, colB, 1.3);
+  return `<svg class="band" viewBox="0 0 1440 18" preserveAspectRatio="xMidYMid slice">${s}</svg>`;
+}
+function footWordmark() {
+  const w = wordmark(30, {enFirst: true, ink: '#f3efe6', ours: '#f2b632', divider: '#4a463f'});
+  return svgOf(`-2 -34 ${w.w + 4} 46`, w.html, `height="40" width="${(w.w + 4) * 40 / 46}"`);
+}
+const seatRow = (p, f, total = 10) => '<div class="seats">' + Array.from({length: total}, (_, i) => `<i class="${i < p ? 'p' : i < p + f ? 'f' : ''}"></i>`).join('') + '</div>';
+const diamond = (c = 6) => svgOf(`0 0 ${5 * c} ${5 * c}`, xs(DIAMOND, 0, 0, c, RED, GOLD, c * .32), `width="${5 * c}" height="${5 * c}"`);
+
+document.getElementById('app').innerHTML = `
+<div class="ann">${T.ann}</div>
+<header><div class="w">${headerLogo()}
+  <nav>${T.nav.map(x => `<a>${x}</a>`).join('')}</nav>
+  <div class="tools"><a class="lang">${T.lang}</a><a>${T.signin}</a><a class="btn ink">${T.join}</a></div></div></header>
+${band()}
+
+<section class="hero"><div class="w">
+  <div>
+    <div class="eyebrow">${T.eyebrow}</div>
+    <h1>${T.h1}</h1>
+    <p class="lede">${T.lede}</p>
+    <div class="ctas"><a class="btn ink">${T.cta1} ${AR_PAGE ? '←' : '→'}</a><a class="btn">${T.cta2}</a></div>
+    <div class="trust">${T.trust.map(t => `<span>${t}</span>`).join('')}</div>
+  </div>
+  <div class="stage">
+    <div class="disc">${svgOf('-1.02 -1.02 2.04 2.04', compact(1), 'width="440" height="440"')}</div>
+    <div class="float f1"><small>${T.f1s}</small><b>${T.f1b}</b>${seatRow(6, 3)}
+      <div class="legend"><span style="--c:#141414">${T.paid}</span><span style="--c:#e3a812">${T.free}</span><span style="--c:#fff" class="open">${T.open}</span></div></div>
+    <div class="float f2">${diamond(5)}<div class="t">${T.f2t}</div><p>${T.f2p}</p></div>
+  </div>
+</div></section>
+
+<section class="impact"><div class="w">${T.stats.map(([a, b]) => `<div class="s"><div class="n">${a}</div><div class="l">${b}</div></div>`).join('')}</div></section>
+
+<section class="sec soft"><div class="w">
+  <div class="sh"><div><div class="eyebrow">${T.howE}</div><h2 style="margin-top:12px">${T.howH}</h2></div><p>${T.howP}</p></div>
+  <div class="steps">${T.steps.map(([h, p], i) => `<div class="step"><div class="corner">${diamond(5)}</div><div class="no">${n(i + 1)}</div><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
+</div></section>
+
+<section class="sec"><div class="w feature">
+  <div class="room"><div class="grid">${Array.from({length: 12}, (_, i) => `<i class="${[0,2,3,5,8,9].includes(i) ? '' : [1,6,10].includes(i) ? 'f' : 'e'}">${[1,6,10].includes(i) ? '✦' : ''}</i>`).join('').replace(/<i class="e"><\/i>/, '<i class="e"></i>')}</div>
+    <div class="cap">${T.room.map(x => `<span>${x}</span>`).join('')}</div></div>
+  <div><div class="eyebrow">${T.feE}</div><h2 style="margin-top:12px">${T.feH}</h2><p>${T.feP}</p>
+    <div class="receipt">${diamond(6)}<div><div class="eyebrow" style="color:#7a5600">${T.rc}</div><b>${T.rcb}</b></div></div></div>
+</div></section>
+
+<section class="sec soft"><div class="w">
+  <div class="sh"><div><div class="eyebrow">${T.clE}</div><h2 style="margin-top:12px">${T.clH}</h2></div><div class="chips">${T.chips.map((c, i) => `<span class="${i ? '' : 'on'}">${c}</span>`).join('')}</div></div>
+  <div class="cards">${T.cards.map(([ini, lvl, title, who, when, price, pat, p, f]) => `
+    <div class="cardc"><div class="sw">${svgOf('0 0 400 150', `<rect width="400" height="150" fill="url(#w-${pat})"/>`, 'preserveAspectRatio="xMidYMid slice"')}<span class="lvl">${lvl}</span></div>
+      <div class="in"><small>${when}</small><h3>${title}</h3><div class="who"><span class="av">${ini}</span>${who}</div>
+        ${seatRow(p, f)}
+        <div class="foot"><div class="price">${price} <small>${T.per}</small></div><a class="btn" style="padding:8px 16px;font-size:14px">${AR_PAGE ? 'احجز' : 'Reserve'}</a></div></div></div>`).join('')}</div>
+</div></section>
+
+<section class="quote">${svgOf('0 0 1440 600', `<rect width="1440" height="600" fill="url(#q-tatk)"/>`, 'class="bg" preserveAspectRatio="xMidYMid slice"')}
+  <div class="w"><div class="disc2">${svgOf('-1.02 -1.02 2.04 2.04', compact(1), 'width="236" height="236"')}</div>
+  <div><blockquote>${T.q}</blockquote><cite>${T.qc}</cite></div></div></section>
+
+<section class="sec"><div class="w"><div class="teach">
+  <div><div class="eyebrow">${AR_PAGE ? 'للمعلمين' : 'For teachers'}</div><h2 style="margin-top:12px">${T.tH}</h2><p>${T.tP}</p><a class="btn ink">${T.tC}</a></div>
+  <ul>${T.tL.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ul>
+</div></div></section>
+
+<footer>${band(GOLD, RED)}
+  <div class="w"><div class="brand"><div class="flock"><span class="fm">${svgOf('-1.02 -1.02 2.04 2.04', compact(1), 'width="64" height="64"')}</span>${footWordmark()}</div><p>${T.foot}</p></div>
+  ${T.fh.map((h, i) => `<div><h4>${h}</h4><ul>${T.fl[i].map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+  <div class="w legal" style="padding-block:20px;display:flex"><span>${T.legal[0]}</span><span>${T.legal[1]}</span></div>
+</footer>`;
+document.body.dataset.h = document.documentElement.scrollHeight;
+</script>
+</body></html>
