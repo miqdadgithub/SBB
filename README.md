@@ -3,7 +3,7 @@
 <p align="center"><em>Learn something. Open a seat for someone else.</em></p>
 <p align="center">طلاب بلا حدود</p>
 
-> **Status:** planning, nothing built yet. "SBB" is a working name; the visual design comes later.
+> **Status:** planning
 
 ## What this is
 
@@ -20,7 +20,7 @@ It grows out of [Gaza Students Beyond Borders](https://github.com/miqdadgithub/G
 
 ```mermaid
 mindmap
-  root((SBB))
+  root((YAZOL))
     Website
       Mission: who we are, impact counter
       Classes: calendar, Join button
