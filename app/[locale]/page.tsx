@@ -1,18 +1,23 @@
+import Image, { getImageProps } from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Diamond, SeatLegend, SeatMeter, Seal } from "@/components/brand";
+import { Diamond, SeatLegend, SeatMeter } from "@/components/brand";
 import { num } from "@/lib/num";
 
 // shortcut: sample numbers and classes until the database exists (README "Main data tables").
 const STATS = [["lessons", 2480], ["freeSeats", 316], ["teachers", 58], ["countries", 14]] as const;
-// One cloth per subject family (§4 rule 3). Tile sizes are 0.9 × each SVG's own size.
+// Photos: Pexels (free licence). The cloth strip under each keeps one cloth per subject family (§4 rule 3).
+const pexels = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200`;
 const CLASSES = [
-  { cloth: "wax-zigzag", tile: 50, price: 40, paid: 7, free: 3 },
-  { cloth: "tatreez-linen", tile: 108, price: 35, paid: 5, free: 4 },
-  { cloth: "wax-eye", tile: 58, price: 45, paid: 4, free: 2 },
+  { photo: pexels(105066), cloth: "wax-zigzag", tile: 28, price: 40, paid: 7, free: 3 },
+  { photo: pexels(10424708), cloth: "tatreez-linen", tile: 70, price: 35, paid: 5, free: 4 },
+  { photo: pexels(10816120), cloth: "wax-eye", tile: 32, price: 45, paid: 4, free: 2 },
 ];
 // The free-seat room: P paid, F free, O open. The caption counts come from this string.
 const ROOM = "PFPPOPFOPPFO";
+// shortcut: unlicensed news photo, hotlinked as on the old GSBB site. Replace with a licensed or
+// consented photo (self-hosted, so visitors' browsers don't call a third party) before launch.
+const HERO_PHOTO = "https://imgix.bustle.com/mic/hx6idm47zn2naklwjtfidoloeq25jmxek9nqfmqx0i8ipozxrqtuppnmx6vofd6d.jpg?w=1800&q=75&auto=format";
 
 const SECTION = "py-16 lg:py-24";
 const H2 = "text-4xl leading-[1.02] lg:text-[58px] rtl:text-3xl rtl:leading-[1.3] rtl:lg:text-[48px]";
@@ -24,13 +29,18 @@ export default async function Home() {
   const seats = (paid: number, free: number, total = 10) =>
     t("seats.summary", { paid: n(paid), free: n(free), open: n(total - paid - free), total: n(total) });
   const roomCount = (c: string) => n([...ROOM].filter((x) => x === c).length);
+  const heroImg = getImageProps({ src: HERO_PHOTO, alt: "", width: 1800, height: 1200, quality: 75 }).props.src;
   const arrow = <span aria-hidden className="inline-block rtl:-scale-x-100">→</span>;
 
   return (
     <>
       {/* Hero */}
-      <section>
-        <div className="wrap grid items-center gap-10 pt-12 pb-16 lg:grid-cols-[1.05fr_.95fr] lg:gap-14 lg:pt-16 lg:pb-[72px]">
+      <section className="relative overflow-hidden">
+        <div role="img" aria-label={t("hero.photoAlt")} className="hero-photo" style={{ "--hero-img": `url(${heroImg})` } as React.CSSProperties} />
+        <span className="absolute end-4 top-3 z-10 rounded-full bg-ink/55 px-2.5 py-0.5 text-[11.5px] text-white lg:top-auto lg:bottom-3.5 lg:end-5">
+          {t("hero.photoCredit")}
+        </span>
+        <div className="wrap relative grid items-center gap-10 pt-2 pb-16 lg:min-h-[640px] lg:grid-cols-[1.05fr_.95fr] lg:gap-14 lg:pt-16 lg:pb-[72px]">
           <div>
             <p className="eyebrow">{t("hero.eyebrow")}</p>
             <h1 className="mt-[18px] mb-[22px] text-5xl leading-[.98] tracking-[-.01em] lg:text-[84px] rtl:text-[40px] rtl:leading-[1.25] rtl:lg:text-[68px]">
@@ -41,7 +51,7 @@ export default async function Home() {
             <p className="mb-[30px] max-w-[34em] text-lg leading-[1.55] text-muted lg:text-xl">{t("hero.lede")}</p>
             <div className="flex flex-wrap gap-3.5">
               <Link href="/#classes" className="btn btn-ink">{t("hero.find")} {arrow}</Link>
-              <Link href="/#how" className="btn">{t("hero.how")}</Link>
+              <Link href="/#how" className="btn bg-paper">{t("hero.how")}</Link>
             </div>
             <ul className="mt-7 flex flex-wrap gap-x-[22px] gap-y-2 text-[14.5px] text-muted">
               {(t.raw("hero.trust") as string[]).map((item) => (
@@ -49,22 +59,12 @@ export default async function Home() {
               ))}
             </ul>
           </div>
-
-          {/* End slot: the founders will replace this with real content (§6.3). */}
-          <div className="relative flex flex-col items-center gap-5 lg:block lg:h-[600px]">
-            <div className="drop-shadow-[0_24px_40px_rgba(20,10,0,.18)] lg:absolute lg:top-[60px] lg:left-1/2 lg:w-[440px] lg:-translate-x-1/2">
-              <Seal size={440} className="size-60 lg:size-[440px]" />
-            </div>
-            <div className="w-full max-w-[300px] rounded-[18px] bg-paper px-[18px] py-4 shadow-float lg:absolute lg:-start-3.5 lg:bottom-14">
+          <div className="hidden self-stretch lg:relative lg:block">
+            <div className="absolute end-0 bottom-0 w-[300px] rounded-[18px] bg-paper px-[18px] py-4 shadow-float">
               <p className="text-xs font-semibold tracking-[.12em] text-green uppercase rtl:text-[13.5px] rtl:tracking-normal">{t("hero.seatStarts")}</p>
               <p className="mt-1 mb-2.5 text-[17px] font-bold">{t("hero.seatClass")}</p>
               <SeatMeter paid={6} free={3} summary={seats(6, 3)} />
               <SeatLegend paid={t("seats.paid")} free={t("seats.free")} open={t("seats.open")} />
-            </div>
-            <div className="w-full max-w-[300px] rounded-[18px] bg-gold-tint px-[18px] py-4 shadow-float lg:absolute lg:-end-2.5 lg:top-24 lg:w-[236px]">
-              <Diamond />
-              <p className="font-display text-[26px] leading-[1.1] rtl:text-[22px] rtl:leading-[1.4]">{t("hero.impactTitle")}</p>
-              <p className="mt-2 text-[13.5px] text-gold-ink">{t("hero.impactFrom")}</p>
             </div>
           </div>
         </div>
@@ -150,12 +150,14 @@ export default async function Home() {
           <h2 className={`mt-3 mb-[46px] ${H2}`}>{t("classes.title")}</h2>
           <ul className="-mx-5 flex snap-x gap-[26px] overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-3">
             {(t.raw("classes.items") as { level: string; title: string; teacher: string; when: string; initial: string }[]).map((c, i) => {
-              const { cloth, tile, price, paid, free } = CLASSES[i];
+              const { photo, cloth, tile, price, paid, free } = CLASSES[i];
               return (
                 <li key={c.title} className="relative w-[85%] shrink-0 snap-start overflow-hidden rounded-card border border-line bg-paper md:w-auto">
-                  <div aria-hidden className="relative h-[150px]" style={{ backgroundImage: `url(/patterns/${cloth}.svg)`, backgroundSize: tile }}>
+                  <div aria-hidden className="relative h-[160px]">
+                    <Image src={photo} alt="" fill sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 85vw" className="object-cover" />
                     <span className="absolute start-4 top-4 rounded-full bg-paper px-3 py-[5px] text-[13px] font-semibold">{c.level}</span>
                   </div>
+                  <div aria-hidden className="h-3" style={{ backgroundImage: `url(/patterns/${cloth}.svg)`, backgroundSize: tile }} />
                   <div className="px-6 pt-[22px] pb-6">
                     <p className="text-xs font-semibold tracking-[.12em] text-green uppercase rtl:text-[13.5px] rtl:tracking-normal">{c.when}</p>
                     <h3 className="mt-1.5 mb-1 font-body text-[21px] font-semibold">
@@ -187,10 +189,15 @@ export default async function Home() {
 
       {/* A student's voice */}
       <section className="relative overflow-hidden bg-ink text-white">
-        <div aria-hidden className="absolute inset-0 opacity-[.38]" style={{ backgroundImage: "url(/patterns/tatreez-black.svg)", backgroundSize: 156 }} />
+        <div aria-hidden className="absolute inset-0 opacity-[.38]" style={{ backgroundImage: "url(/patterns/tatreez-black.svg)", backgroundSize: 175 }} />
         <figure className="wrap relative grid items-center gap-8 py-16 lg:grid-cols-[1fr_2.2fr] lg:gap-[60px] lg:py-[110px]">
-          <div className="grid size-[130px] place-items-center justify-self-center rounded-full bg-paper lg:size-[250px]">
-            <Seal size={236} className="size-[120px] lg:size-[236px]" />
+          {/* Placeholder until a real student's photo, used with their (and a guardian's) written consent. */}
+          <div aria-hidden className="relative grid size-[130px] place-items-center justify-self-center overflow-hidden rounded-full border-[6px] border-cream bg-[#2a2723] lg:size-[250px]">
+            <svg viewBox="0 0 100 100" className="size-[70%] fill-[#4a463f]">
+              <circle cx="50" cy="38" r="17" />
+              <path d="M16 96c2-22 17-33 34-33s32 11 34 33z" />
+            </svg>
+            <span className="absolute inset-x-0 bottom-[16%] hidden text-center text-[13px] text-[#c9c1b3] lg:block">{t("quote.photo")}</span>
           </div>
           <div>
             <blockquote className="font-display text-[28px] leading-[1.18] lg:text-[46px] rtl:text-2xl rtl:leading-[1.55] rtl:font-medium rtl:lg:text-[38px]">

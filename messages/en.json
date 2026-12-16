@@ -43,8 +43,8 @@
     ],
     "seatStarts": "Starts 12 January",
     "seatClass": "Italian A2: everyday Italian",
-    "impactTitle": "5 free lessons opened in Gaza",
-    "impactFrom": "from your seat in Italian A2"
+    "photoAlt": "Girls in their classroom in Gaza; one turns from her desk and looks back.",
+    "photoCredit": "A classroom in Gaza · placeholder photo"
   },
   "stats": {
     "label": "Our impact so far (sample numbers)",
@@ -117,7 +117,8 @@
   },
   "quote": {
     "text": "“I never stopped studying. Every Sunday evening I do physics with students from six countries, and nobody knows who paid and who didn’t.”",
-    "cite": "Lina, 17, Gaza · Physics B1 (sample text)"
+    "cite": "Lina, 17, Gaza · Physics B1 (sample text)",
+    "photo": "Student photo, with consent"
   },
   "teach": {
     "eyebrow": "For teachers",

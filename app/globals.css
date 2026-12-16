@@ -65,3 +65,46 @@ body {
     @apply outline-2 outline-offset-2 outline-red;
   }
 }
+
+/* Hero photo: the classroom fades to white behind the words; only the girl looking back
+   (at 64% 40% of the photo) keeps full colour and focus. Phones: a band above the text. */
+.hero-photo {
+  --at: 64% 40%;
+  --spot: 26% 30%;
+  position: relative;
+  height: 320px;
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+.hero-photo::before,
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hero-img) var(--at) / 190% auto no-repeat;
+}
+.hero-photo::before {
+  filter: grayscale(0.85) blur(2.5px) brightness(1.08) contrast(0.9);
+}
+.hero-photo::after {
+  mask-image: radial-gradient(ellipse var(--spot) at var(--at), #000 40%, transparent);
+}
+@media (width >= 64rem) {
+  .hero-photo {
+    --spot: 15% 22%;
+    position: absolute;
+    inset: 0;
+    height: auto;
+    mask-image: linear-gradient(to right, transparent 30%, rgb(0 0 0 / 0.25) 48%, #000 72%);
+  }
+  .hero-photo::before,
+  .hero-photo::after {
+    background-size: cover;
+  }
+  /* Arabic: the words are on the right, so slide the photo left (never mirror a real photo);
+     the girl lands near 30% from the left. Physical left/right on purpose. */
+  [dir="rtl"] .hero-photo {
+    left: -34%;
+    right: 34%;
+    mask-image: linear-gradient(to right, #000 62%, rgb(0 0 0 / 0.25) 86%, transparent 104%);
+  }
+}

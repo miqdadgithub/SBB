@@ -23,7 +23,7 @@
 - The **circle mark** (the seal): wax-print hem plus tatreez star, with the name set **beside it, never inside it**. The seal survives a name change.
 
 **Drop**
-- The giant wax-print arch behind the hero. The hero's right side is a placeholder for now (see §6.3).
+- The giant wax-print arch behind the hero, and the seal in the hero (it repeated the header). The hero is now a classroom photo (see §6.3).
 - The medallion with the words inside the circle, on the website. It stays in the brand files for print only.
 
 ---
@@ -120,8 +120,8 @@ Tileable SVG files in `brand/patterns/`:
 | `wax-eye.svg` | Indigo with orange "eye" rings | Class card headers (technology and skills) |
 | `wax-leaf.svg` | Green with saffron leaves | Class card headers, spare |
 | `wax-fan.svg` | Saffron with black fans | Class card headers, spare |
-| `tatreez-linen.svg` | Red cross-stitch stars on linen | Class card headers (sciences) |
-| `tatreez-black.svg` | Red, gold and green stitches on black (Bethlehem style) | Quote banner background at 38% opacity on ink |
+| `tatreez-linen.svg` | The same rows as below, on linen | Cloth strip under science class photos |
+| `tatreez-black.svg` | Bethlehem-style rows on black: eight-pointed stars (najmeh) and columns of small diamonds, hemmed by "old man's teeth" (snan al-ajouz); red, gold only at the hearts | Quote banner background at 38% opacity on ink |
 | `band-red-green.svg` | One repeat of the cross-stitch band | Under the header |
 | `band-gold-red.svg` | The same band in gold and red | Top of the footer |
 | `diamond.svg` | Small stitched diamond | Step cards, impact receipt, floating impact card, bullets |
@@ -134,7 +134,7 @@ Rules
 4. Tatreez stitches are drawn as real crosses on a grid. Never blur or round them.
 5. Patterns are decoration: `aria-hidden="true"`, and no layout may depend on them.
 
-Implementation: copy the files to `public/patterns/`, then use `bg-[url('/patterns/wax-zigzag.svg')]` with a `bg-[length:…]` utility (tile size: zigzag 56, eye 64, leaf 60, fan 48×40, tatreez 120 px; scale 0.9–1.3 to taste). The demo rotates the zigzag by −12° and the leaf by 20°. With CSS backgrounds that would need an inline SVG `<pattern>`, so keep them unrotated unless a component renders its own SVG.
+Implementation: copy the files to `public/patterns/`, then use `bg-[url('/patterns/wax-zigzag.svg')]` with a `bg-[length:…]` utility (tile size: zigzag 56, eye 64, leaf 60, fan 48×40, tatreez 140 × 125 px; scale 0.9–1.3 to taste). The demo rotates the zigzag by −12° and the leaf by 20°. With CSS backgrounds that would need an inline SVG `<pattern>`, so keep them unrotated unless a component renders its own SVG.
 
 ---
 
@@ -162,11 +162,8 @@ Full-width ink strip, 14 px text, centred, with the link in gold. It can be dism
 ### 6.3 `Hero`
 - Two columns, 1.05 : 0.95.
 - **Start column:** eyebrow ("Live online classes · Arabic, English, Italian"); h1 with one phrase in red italic ("*Open a seat* for someone else"); lede; two CTAs (ink "Find a class →" and outlined "How free seats work"); a trust row of three short claims, each marked with a small red ✕ (a single stitch).
-- **End column: placeholder.** It currently shows the seal at 440 px with two floating cards:
-  - `SeatCard`: start date, class name, `SeatMeter` and legend.
-  - `ImpactCard`: gold tint, a diamond, "5 free lessons opened in Gaza".
-
-  The founders will replace this area with real content (a photo or video of a class, or a live counter). Build it as a slot.
+- **Photo:** a classroom photo fills the hero. It fades to white behind the words, and is grey and slightly soft except for one student, who keeps full colour and focus (a radial mask on a second copy of the photo). In Arabic the photo slides left so the student is not behind the words; never mirror a real photo. On phones it becomes a 320 px band above the text, zoomed on the student. One floating `SeatCard` (start date, class name, `SeatMeter`, legend) sits at the bottom end on desktop.
+  The current photo is an unlicensed news photo used as a **placeholder**: replace it with a licensed photo, or better a photo from our own classes taken with written consent, before launch.
 - The arrow on the button flips in RTL (→ becomes ←).
 
 ### 6.4 `SeatMeter`
@@ -186,14 +183,14 @@ Four columns between hairlines: big display number plus a muted label. Numbers c
 - It sits beside the explanation (eyebrow "The free seat", h2 "Every paid seat opens another.") and an **`ImpactReceipt`** (dashed gold border, gold tint, diamond, "Your seat opened 5 free lessons for a student in Gaza.").
 
 ### 6.8 `ClassCard` and `FilterChips`
-- **Header:** a 150 px cloth swatch (pattern by subject family), with a white level pill (A2, B1, Beginner) at the top start.
+- **Header:** a 160 px photo of the subject (free-licence, from Pexels) with a white level pill (A2, B1, Beginner) at the top start, then a 12 px strip of the subject family's cloth.
 - **Body:** a green uppercase date and time line, the title (Instrument Sans 600, 21 px), and the teacher row (initial avatar with a green verified tick, plus the name). Then the `SeatMeter` and a footer row: price plus "or a free seat", and an outlined "Reserve" button.
 - **Grid:** 3 columns, then 2, then 1.
 - **FilterChips:** pills, with the active one in ink. On mobile they scroll horizontally.
 
 ### 6.9 `QuoteBanner`
 - An ink section with `tatreez-black.svg` at 38% opacity behind it, and white text.
-- Start: the seal on a white disc (236 px). End: a large display-font quote, then the attribution (name, age, city, class) in muted beige.
+- Start: a round frame (250 px, cream ring) for the student's own photo, used only with written consent; a silhouette until then. End: a large display-font quote, then the attribution (name, age, city, class) in muted beige.
 - Use only real quotes, with consent, and nickname or first name only (see Security in the README).
 
 ### 6.10 `TeachCTA`
