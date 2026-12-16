@@ -24,7 +24,7 @@
 }
 
 :root {
-  --display: var(--font-instrument-serif), serif;
+  --display: var(--font-bricolage), sans-serif;
   --body: var(--font-instrument-sans), system-ui, sans-serif;
 }
 :root[dir="rtl"] {
@@ -34,6 +34,13 @@
 
 body {
   @apply bg-paper text-ink font-body antialiased;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
 }
 
 @layer components {
@@ -59,7 +66,7 @@ body {
   h1,
   h2,
   h3 {
-    @apply font-display font-normal rtl:font-bold;
+    @apply font-display font-bold tracking-[-0.03em] rtl:tracking-normal;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-red;
@@ -100,11 +107,11 @@ body {
   .hero-photo::after {
     background-size: cover;
   }
-  /* Arabic: the words are on the right, so slide the photo left (never mirror a real photo);
-     the girl lands near 30% from the left. Physical left/right on purpose. */
+  /* Arabic: the words are on the right. A real photo is not mirrored, so the layer slides left
+     until she stands where English has its card: the exact mirror of the English layout. */
   [dir="rtl"] .hero-photo {
-    left: -34%;
-    right: 34%;
-    mask-image: linear-gradient(to right, #000 62%, rgb(0 0 0 / 0.25) 86%, transparent 104%);
+    left: -27%;
+    right: 27%;
+    mask-image: linear-gradient(to right, #000 55%, rgb(0 0 0 / 0.25) 79%, transparent 97%);
   }
 }

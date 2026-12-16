@@ -14,13 +14,12 @@
   "nav": {
     "label": "Main",
     "menu": "Menu",
-    "classes": "Classes",
-    "community": "Community",
-    "mission": "Mission",
-    "how": "How it works",
     "signIn": "Sign in",
     "join": "Join",
-    "switchTo": "العربية"
+    "switchTo": "العربية",
+    "classes": "Classes",
+    "how": "How it works",
+    "teach": "Teach"
   },
   "seats": {
     "paid": "Paid",
@@ -29,22 +28,21 @@
     "summary": "{paid} paid, {free} free, {open} open of {total} seats"
   },
   "hero": {
-    "eyebrow": "Live online classes · Arabic, English, Italian",
+    "eyebrow": "Live online classes",
     "titleStart": "Learn something.",
     "titleEm": "Open a seat",
     "titleEnd": "for someone else.",
-    "lede": "Live classes with verified teachers, in languages, school and university subjects, and skills. Part of every fee opens a free seat for a student in Gaza or Sudan, in the same classroom.",
+    "lede": "Live classes with verified teachers, in languages, sciences and skills. Part of every fee opens a free seat for a student in Gaza or Sudan, in the same classroom.",
     "find": "Find a class",
     "how": "How free seats work",
-    "trust": [
-      "Verified teachers",
-      "Pay only when the class is confirmed",
-      "Nothing to install"
-    ],
-    "seatStarts": "Starts 12 January",
-    "seatClass": "Italian A2: everyday Italian",
     "photoAlt": "Girls in their classroom in Gaza; one turns from her desk and looks back.",
-    "photoCredit": "A classroom in Gaza · placeholder photo"
+    "photoCredit": "A classroom in Gaza · placeholder photo",
+    "ticker": {
+      "label": "Classes starting soon",
+      "pause": "Pause",
+      "play": "Play",
+      "show": "Show {title}"
+    }
   },
   "stats": {
     "label": "Our impact so far (sample numbers)",
@@ -54,9 +52,8 @@
     "countries": "countries"
   },
   "how": {
-    "eyebrow": "How it works",
     "title": "One classroom. Two kinds of seat.",
-    "text": "Students who can pay and students on free seats learn together, with the same teacher, in the same room.",
+    "text": "You pay for your seat plus a small contribution to the free-seat fund. Teachers earn the same for every student, paid or free, and we count what your money did in lessons actually taught.",
     "steps": [
       [
         "Choose a class",
@@ -70,12 +67,7 @@
         "Learn together",
         "Join from the class page ten minutes before. Audio-only mode for weak connections, nothing to install."
       ]
-    ]
-  },
-  "feature": {
-    "eyebrow": "The free seat",
-    "title": "Every paid seat opens another.",
-    "text": "You pay for your seat plus a small contribution to the free-seat fund. Teachers earn the same for every student, paid or free. And we count what your money did in lessons actually taught.",
+    ],
     "room": {
       "paid": "{n} paid",
       "free": "{n} free",
@@ -85,7 +77,6 @@
     "receipt": "Your seat opened 5 free lessons for a student in Gaza."
   },
   "classes": {
-    "eyebrow": "Classes",
     "title": "Starting soon",
     "orFree": "or a free seat",
     "reserve": "Reserve",
@@ -97,21 +88,48 @@
         "title": "Italian A2: everyday Italian",
         "teacher": "Giulia R.",
         "when": "Tue & Thu · 18:00 CET",
-        "initial": "G"
+        "initial": "G",
+        "starts": "Starts 12 January"
       },
       {
         "level": "B1",
         "title": "Physics: motion and energy",
         "teacher": "Dr Sami H.",
         "when": "Sundays · 17:00 CET",
-        "initial": "S"
+        "initial": "S",
+        "starts": "Starts 18 January"
       },
       {
         "level": "Beginner",
         "title": "First steps in Python",
         "teacher": "Amina K.",
         "when": "Saturdays · 15:00 CET",
-        "initial": "A"
+        "initial": "A",
+        "starts": "Starts 17 January"
+      },
+      {
+        "level": "B1",
+        "title": "English B1: speak with confidence",
+        "teacher": "Daniel O.",
+        "when": "Mon & Wed · 19:00 CET",
+        "initial": "D",
+        "starts": "Starts 19 January"
+      },
+      {
+        "level": "Beginner",
+        "title": "Arabic for beginners",
+        "teacher": "Hala M.",
+        "when": "Tuesdays · 17:00 CET",
+        "initial": "H",
+        "starts": "Starts 13 January"
+      },
+      {
+        "level": "Secondary",
+        "title": "Maths: algebra and functions",
+        "teacher": "Omar S.",
+        "when": "Thursdays · 18:00 CET",
+        "initial": "O",
+        "starts": "Starts 15 January"
       }
     ]
   },
@@ -121,40 +139,28 @@
     "photo": "Student photo, with consent"
   },
   "teach": {
-    "eyebrow": "For teachers",
     "title": "Teach with Darsna",
-    "text": "Teachers are students who applied and were approved. You get a verified badge, a fixed amount for every student, and a monthly payout that reaches you wherever you are.",
+    "text": "Teach your subject live, to paying students and students on free seats, in the same room.",
     "cta": "Apply to teach",
-    "steps": [
-      "Send certificates, experience and a short sample",
-      "Reviewed, usually within 7 days",
-      "Propose a class and start teaching"
+    "facts": [
+      "Reviewed in about 7 days",
+      "The same pay for every student",
+      "Paid monthly, wherever you are"
     ]
   },
   "footer": {
-    "about": "Darsna: live classes with verified teachers, where every paid seat opens a free one for a student in Gaza or Sudan.",
+    "motto": "Every paid seat opens another.",
     "heads": [
       "Learn",
-      "Community",
       "About"
     ],
-    "links": [
-      [
-        "Classes",
-        "Free seats",
-        "How it works"
-      ],
-      [
-        "Class board",
-        "Teachers",
-        "Discussions"
-      ],
-      [
-        "Mission",
-        "Partners",
-        "Privacy"
-      ]
-    ],
+    "links": {
+      "classes": "Classes",
+      "how": "How it works",
+      "request": "Request a free seat",
+      "teach": "Teach with Darsna",
+      "gsbb": "Gaza Students Beyond Borders"
+    },
     "legal": "© 2027 Darsna · an initiative of Gaza Students Beyond Borders"
   }
 }

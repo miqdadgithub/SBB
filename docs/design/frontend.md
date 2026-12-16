@@ -85,7 +85,7 @@ Rule: interface colour is ink, red, green and gold. Blue, indigo, orange and tur
 ### 3.2 Type
 | Role | English | Arabic |
 |---|---|---|
-| Display (h1, h2, numbers, quotes) | **Instrument Serif** 400, italic for emphasis | **Reem Kufi** 700 (the wordmark's family) |
+| Display (h1, h2, numbers, quotes) | **Bricolage Grotesque** 700, tight tracking; emphasis in red, not italic | **Reem Kufi** 700 (the wordmark's family) |
 | Body, UI | **Instrument Sans** 400/500/600 | **Noto Naskh Arabic** 400–700 |
 | Numerals | Western digits | Arabic-Indic digits (٠١٢٣…) in running text and statistics |
 
@@ -140,7 +140,7 @@ Implementation: copy the files to `public/patterns/`, then use `bg-[url('/patter
 
 ## 5. Layout and voice
 
-- The home page reads like a short story: **promise → proof → how → the free seat → classes → a student's voice → teachers → footer**.
+- The home page reads like a short story: **promise → proof → how it works (one classroom, two kinds of seat) → classes → a student's voice → teachers → footer**. Say each idea once: no eyebrow above every heading, no step list repeated in two places..
 - Writing: plain and warm, short sentences, no hype. Every number on the page is a **real count** (lessons actually taught), never a pledge.
 - Alternate white and `soft` sections. One dark moment (the quote banner) and the dark footer.
 - Sample names, prices, dates and quotes in the demo are placeholders and must be marked as such until real.
@@ -155,14 +155,14 @@ Names are suggestions for `components/` in the Next.js app. "Start" and "end" me
 Full-width ink strip, 14 px text, centred, with the link in gold. It can be dismissed (remember the choice in local storage). Example: "Free seats are open now for students in Gaza and Sudan · **Request a seat**".
 
 ### 6.2 `SiteHeader`
-- 84 px tall, white. Holds the **seal (46 px) + wordmark** lockup at the start. Nav links (Classes, Community, Mission, How it works) are pushed to the end, followed by the tools: language switch (an outlined pill showing the *other* language in its own script), Sign in, and **Join** (an ink pill).
+- 84 px tall, white. Holds the **seal (46 px) + wordmark** lockup at the start. Nav links (Classes, How it works, Teach) are pushed to the end, followed by the tools: language switch (an outlined pill showing the *other* language in its own script), Sign in, and **Join** (an ink pill).
 - **`TatreezBand`** directly underneath.
 - Mobile: seal plus a short wordmark, a menu button, and Join. The nav opens as a full-height sheet (shadcn `Sheet`).
 
 ### 6.3 `Hero`
 - Two columns, 1.05 : 0.95.
-- **Start column:** eyebrow ("Live online classes · Arabic, English, Italian"); h1 with one phrase in red italic ("*Open a seat* for someone else"); lede; two CTAs (ink "Find a class →" and outlined "How free seats work"); a trust row of three short claims, each marked with a small red ✕ (a single stitch).
-- **Photo:** a classroom photo fills the hero. It fades to white behind the words, and is grey and slightly soft except for one student, who keeps full colour and focus (a radial mask on a second copy of the photo). In Arabic the photo slides left so the student is not behind the words; never mirror a real photo. On phones it becomes a 320 px band above the text, zoomed on the student. One floating `SeatCard` (start date, class name, `SeatMeter`, legend) sits at the bottom end on desktop.
+- **Start column:** eyebrow ("Live online classes"); h1 with one phrase in red ("Open a seat for someone else"); lede; two CTAs (ink "Find a class →" and outlined "How free seats work").
+- **Photo:** a classroom photo fills the hero. It fades to white behind the words, and is grey and slightly soft except for one student, who keeps full colour and focus (a radial mask on a second copy of the photo). In Arabic the photo layer slides left by 27% so she stands where the English card stands: the layout is an exact mirror, the photo is not (never mirror a real photo). On phones it becomes a 320 px band above the text, zoomed on the student. On desktop a floating `CourseTicker` sits at the bottom end: one upcoming class at a time (subject photo, start date, title, `SeatMeter`), turning every 5 s. It stops while hovered or focused, has dots and a pause button, and does not turn at all with reduced motion (WCAG 2.2.2).
   The current photo is an unlicensed news photo used as a **placeholder**: replace it with a licensed photo, or better a photo from our own classes taken with written consent, before launch.
 - The arrow on the button flips in RTL (→ becomes ←).
 
@@ -174,19 +174,18 @@ A row of 10 small rounded squares. **Ink = paid, gold = free, empty with a borde
 ### 6.5 `StatsStrip`
 Four columns between hairlines: big display number plus a muted label. Numbers come from the database (lessons taught, free seats opened, verified teachers, countries) and use Arabic-Indic digits in Arabic.
 
-### 6.6 `StepCard` (How it works)
-- White card, 22 px radius, border. A **big red numeral** (display font) with a stitched `diamond.svg` in the top end corner, then a heading and two lines of text.
-- Three cards in a row on the `soft` background.
+### 6.6 How it works: `SeatRoom` + `StepCard`
+- One section on `soft`: h2 "One classroom. Two kinds of seat.", one paragraph, then two columns.
+- **Start:** `SeatRoom`, a 6 × 2 grid of rounded tiles (ink = paid, gold with ✦ = free, dashed = open), its caption counted from the tiles ("6 paid · 3 free · 3 open seats"), and the **`ImpactReceipt`** (dashed gold border, diamond, "Your seat opened 5 free lessons for a student in Gaza.").
+- **End:** three `StepCard`s stacked: a red display numeral, a heading and one or two lines, a stitched diamond in the top end corner.
 
-### 6.7 `SeatRoom` (the free-seat feature)
-- A 6 × 2 grid of large rounded tiles: ink = paid, gold with ✦ = free, dashed outline = open. The caption reads "6 paid · 3 free · 3 open seats", counted from the tiles.
-- It sits beside the explanation (eyebrow "The free seat", h2 "Every paid seat opens another.") and an **`ImpactReceipt`** (dashed gold border, gold tint, diamond, "Your seat opened 5 free lessons for a student in Gaza.").
+### 6.7 (merged into 6.6)
 
 ### 6.8 `ClassCard` and `FilterChips`
-- **Header:** a 160 px photo of the subject (free-licence, from Pexels) with a white level pill (A2, B1, Beginner) at the top start, then a 12 px strip of the subject family's cloth.
-- **Body:** a green uppercase date and time line, the title (Instrument Sans 600, 21 px), and the teacher row (initial avatar with a green verified tick, plus the name). Then the `SeatMeter` and a footer row: price plus "or a free seat", and an outlined "Reserve" button.
+- **Header:** a 170 px photo that says the subject at a glance (the Colosseum for Italian, Westminster for English, Arabic handwriting, a chalkboard of equations; free licence, from Pexels) with a white level pill (A2, B1, Beginner) at the top start, then a 12 px strip of the subject family's cloth.
+- **Body:** a green uppercase date and time line, the title (Instrument Sans 600, 20 px), and the teacher row (initial avatar with a green verified tick, plus the name). Then the `SeatMeter` and a footer row: price plus "or a free seat", and an outlined "Reserve" button.
 - **Grid:** 3 columns, then 2, then 1.
-- **FilterChips:** pills, with the active one in ink. On mobile they scroll horizontally.
+- **FilterChips:** later, once there are more classes than fit on the home page.
 
 ### 6.9 `QuoteBanner`
 - An ink section with `tatreez-black.svg` at 38% opacity behind it, and white text.
@@ -194,16 +193,16 @@ Four columns between hairlines: big display number plus a muted label. Numbers c
 - Use only real quotes, with consent, and nickname or first name only (see Security in the README).
 
 ### 6.10 `TeachCTA`
-A bordered panel with 30 px radius. Start: eyebrow, h2 "Teach with Darsna", text, and an ink "Apply to teach" button. End: three `soft` rows numbered with red display numerals (apply → review in about 7 days → propose a class).
+A `soft` panel with 30 px radius: h2 "Teach with Darsna", one sentence, three short facts each marked with a red ✕ stitch (reviewed in about 7 days · the same pay for every student · paid monthly), and the ink "Apply to teach →" button at the end.
 
 ### 6.11 `SiteFooter`
 - `band-gold-red` on top, then an ink background.
-- Brand column: the seal on a white 72 px disc, the wordmark in cream (with "our" in gold `#F2B632`), and a one-sentence mission.
-- Three link columns (Learn, Community, About), then a legal row: "© Darsna · an initiative of Gaza Students Beyond Borders" and a language list.
+- Brand column: the seal on a white 64 px disc, the wordmark in cream with "NA" and درسنا in a brighter red `#D6304A` (the header red, lifted so it reads on ink), and the motto "Every paid seat opens another." in the display font.
+- Two link columns (Learn, About), only to pages that exist; then a legal row: "© Darsna · an initiative of Gaza Students Beyond Borders" and a language list.
 
 ### 6.12 Shared pieces
 - **Buttons** (shadcn `Button`, restyled): `ink` (filled) and `outline` (1.5 px ink border); pill shape, 14 × 26 px padding, 600 weight. Focus ring: 2 px red outline with a 2 px offset.
-- **Eyebrow:** red, uppercase in English.
+- **Eyebrow:** red, uppercase in English. Used once, in the hero.
 - **Diamond bullet:** `diamond.svg` at 25–30 px.
 
 ---

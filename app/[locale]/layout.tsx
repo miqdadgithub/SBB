@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Instrument_Sans, Instrument_Serif, Noto_Naskh_Arabic, Reem_Kufi } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans, Noto_Naskh_Arabic, Reem_Kufi } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -9,7 +9,8 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import "../globals.css";
 
-const serif = Instrument_Serif({ weight: "400", style: ["normal", "italic"], subsets: ["latin"], variable: "--font-instrument-serif" });
+// Display: Bricolage Grotesque matches Reem Kufi's weight and geometry, and the Latin of the wordmark.
+const display = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz"], variable: "--font-bricolage" });
 const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument-sans" });
 const naskh = Noto_Naskh_Arabic({ subsets: ["arabic"], variable: "--font-noto-naskh" });
 const kufi = Reem_Kufi({ weight: ["500", "700"], subsets: ["arabic"], variable: "--font-reem-kufi" });
@@ -30,7 +31,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
     <html
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
-      className={`${serif.variable} ${sans.variable} ${naskh.variable} ${kufi.variable}`}
+      className={`${display.variable} ${sans.variable} ${naskh.variable} ${kufi.variable}`}
     >
       <body>
         {/* Only the locale reaches the browser (for Link); messages stay on the server. */}

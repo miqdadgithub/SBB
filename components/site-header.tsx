@@ -5,11 +5,10 @@ import { Band, Seal, Wordmark } from "./brand";
 export async function SiteHeader() {
   const t = await getTranslations();
   const other = (await getLocale()) === "ar" ? "en" : "ar";
-  // Community gets a link when its page exists.
   const nav = [
     ["/#classes", t("nav.classes")],
-    ["/#free-seat", t("nav.mission")],
     ["/#how", t("nav.how")],
+    ["/#teach", t("nav.teach")],
   ] as const;
   const navLinks = nav.map(([href, label]) => (
     <Link key={href} href={href} className="hover:text-red">{label}</Link>
@@ -31,7 +30,7 @@ export async function SiteHeader() {
     <>
       <div className="bg-ink px-4 py-2.5 text-center text-sm text-cream">
         {t("announcement.text")} ·{" "}
-        <Link href="/#free-seat" className="font-semibold text-gold underline-offset-4 hover:underline">
+        <Link href="/#how" className="font-semibold text-gold underline-offset-4 hover:underline">
           {t("announcement.link")}
         </Link>
       </div>
