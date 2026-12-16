@@ -1,5 +1,5 @@
 
-<h1 align="center">SBB</h1>
+<h1 align="center">YAZOL</h1>
 <p align="center"><em>Learn something. Open a seat for someone else.</em></p>
 <p align="center">طلاب بلا حدود</p>
 
