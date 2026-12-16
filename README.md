@@ -1,6 +1,3 @@
-<p align="center">
-  <img src="docs/images/quilt.svg" alt="Twelve fabric squares: Palestinian tatreez cross-stitch alternating with Central African wax prints, sewn together with red stitches" width="600">
-</p>
 
 <h1 align="center">SBB</h1>
 <p align="center"><em>Learn something. Open a seat for someone else.</em></p>
