@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/* Tokens: docs/design/frontend.md §3. Blue, indigo, orange and turquoise live only inside the cloth SVGs. */
+@theme {
+  --color-ink: #141414;
+  --color-paper: #ffffff;
+  --color-soft: #f7f4ee;
+  --color-line: #ebe6dc;
+  --color-muted: #5f5a52;
+  --color-red: #b0152f;
+  --color-gold: #e3a812;
+  --color-gold-ink: #7a5600;
+  --color-gold-tint: #fdf5dd;
+  --color-gold-wash: #fffaf0;
+  --color-green: #1d6b3a;
+  --color-cream: #f3efe6;
+  --color-seat: #d7d0c2;
+
+  --font-display: var(--display);
+  --font-body: var(--body);
+
+  --radius-card: 22px;
+  --shadow-float: 0 18px 44px rgba(30, 20, 5, 0.16);
+}
+
+:root {
+  --display: var(--font-instrument-serif), serif;
+  --body: var(--font-instrument-sans), system-ui, sans-serif;
+}
+:root[dir="rtl"] {
+  --display: var(--font-reem-kufi), sans-serif;
+  --body: var(--font-noto-naskh), serif;
+}
+
+body {
+  @apply bg-paper text-ink font-body antialiased;
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto max-w-[1240px] px-5 md:px-10;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2.5 rounded-full border-[1.5px] border-ink px-[26px] py-3.5 text-base font-semibold;
+  }
+  .btn-ink {
+    @apply bg-ink text-white;
+  }
+  .eyebrow {
+    @apply text-[13px] font-semibold tracking-[0.16em] text-red uppercase rtl:text-[15px] rtl:tracking-normal;
+  }
+  /* Tatreez band: replaces a divider (§4 rule 2). */
+  .band {
+    @apply block h-[18px] bg-repeat-x;
+  }
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal rtl:font-bold;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-red;
+  }
+}
+
+/* Hero photo: the classroom fades to white behind the words; only the girl looking back
+   (at 64% 40% of the photo) keeps full colour and focus. Phones: a band above the text. */
+.hero-photo {
+  --at: 64% 40%;
+  --spot: 26% 30%;
+  position: relative;
+  height: 320px;
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+.hero-photo::before,
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hero-img) var(--at) / 190% auto no-repeat;
+}
+.hero-photo::before {
+  filter: grayscale(0.85) blur(2.5px) brightness(1.08) contrast(0.9);
+}
+.hero-photo::after {
+  mask-image: radial-gradient(ellipse var(--spot) at var(--at), #000 40%, transparent);
+}
+@media (width >= 64rem) {
+  .hero-photo {
+    --spot: 15% 22%;
+    position: absolute;
+    inset: 0;
+    height: auto;
+    mask-image: linear-gradient(to right, transparent 30%, rgb(0 0 0 / 0.25) 48%, #000 72%);
+  }
+  .hero-photo::before,
+  .hero-photo::after {
+    background-size: cover;
+  }
+  /* Arabic: the words are on the right, so slide the photo left (never mirror a real photo);
+     the girl lands near 30% from the left. Physical left/right on purpose. */
+  [dir="rtl"] .hero-photo {
+    left: -34%;
+    right: 34%;
+    mask-image: linear-gradient(to right, #000 62%, rgb(0 0 0 / 0.25) 86%, transparent 104%);
+  }
+}

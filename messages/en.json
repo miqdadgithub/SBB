@@ -1,0 +1,160 @@
+{
+  "meta": {
+    "title": "Darsna · live classes that open free seats",
+    "description": "Live online classes with verified teachers. Part of every fee opens a free seat for a student in Gaza or Sudan, in the same classroom."
+  },
+  "brand": {
+    "name": "Darsna",
+    "home": "Darsna home"
+  },
+  "announcement": {
+    "text": "Free seats are open now for students in Gaza and Sudan",
+    "link": "Request a seat"
+  },
+  "nav": {
+    "label": "Main",
+    "menu": "Menu",
+    "classes": "Classes",
+    "community": "Community",
+    "mission": "Mission",
+    "how": "How it works",
+    "signIn": "Sign in",
+    "join": "Join",
+    "switchTo": "العربية"
+  },
+  "seats": {
+    "paid": "Paid",
+    "free": "Free",
+    "open": "Open",
+    "summary": "{paid} paid, {free} free, {open} open of {total} seats"
+  },
+  "hero": {
+    "eyebrow": "Live online classes · Arabic, English, Italian",
+    "titleStart": "Learn something.",
+    "titleEm": "Open a seat",
+    "titleEnd": "for someone else.",
+    "lede": "Live classes with verified teachers, in languages, school and university subjects, and skills. Part of every fee opens a free seat for a student in Gaza or Sudan, in the same classroom.",
+    "find": "Find a class",
+    "how": "How free seats work",
+    "trust": [
+      "Verified teachers",
+      "Pay only when the class is confirmed",
+      "Nothing to install"
+    ],
+    "seatStarts": "Starts 12 January",
+    "seatClass": "Italian A2: everyday Italian",
+    "photoAlt": "Girls in their classroom in Gaza; one turns from her desk and looks back.",
+    "photoCredit": "A classroom in Gaza · placeholder photo"
+  },
+  "stats": {
+    "label": "Our impact so far (sample numbers)",
+    "lessons": "lessons taught",
+    "freeSeats": "free seats opened",
+    "teachers": "verified teachers",
+    "countries": "countries"
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "One classroom. Two kinds of seat.",
+    "text": "Students who can pay and students on free seats learn together, with the same teacher, in the same room.",
+    "steps": [
+      [
+        "Choose a class",
+        "Browse the board: every class has a verified teacher, a lesson-by-lesson plan and a fixed time."
+      ],
+      [
+        "Reserve your seat",
+        "Save a card. You’re only charged once the class reaches its minimum. If it doesn’t, nobody pays."
+      ],
+      [
+        "Learn together",
+        "Join from the class page ten minutes before. Audio-only mode for weak connections, nothing to install."
+      ]
+    ]
+  },
+  "feature": {
+    "eyebrow": "The free seat",
+    "title": "Every paid seat opens another.",
+    "text": "You pay for your seat plus a small contribution to the free-seat fund. Teachers earn the same for every student, paid or free. And we count what your money did in lessons actually taught.",
+    "room": {
+      "paid": "{n} paid",
+      "free": "{n} free",
+      "open": "{n} open seats"
+    },
+    "receiptLabel": "Impact receipt",
+    "receipt": "Your seat opened 5 free lessons for a student in Gaza."
+  },
+  "classes": {
+    "eyebrow": "Classes",
+    "title": "Starting soon",
+    "orFree": "or a free seat",
+    "reserve": "Reserve",
+    "level": "Level",
+    "verified": "Verified teacher",
+    "items": [
+      {
+        "level": "A2",
+        "title": "Italian A2: everyday Italian",
+        "teacher": "Giulia R.",
+        "when": "Tue & Thu · 18:00 CET",
+        "initial": "G"
+      },
+      {
+        "level": "B1",
+        "title": "Physics: motion and energy",
+        "teacher": "Dr Sami H.",
+        "when": "Sundays · 17:00 CET",
+        "initial": "S"
+      },
+      {
+        "level": "Beginner",
+        "title": "First steps in Python",
+        "teacher": "Amina K.",
+        "when": "Saturdays · 15:00 CET",
+        "initial": "A"
+      }
+    ]
+  },
+  "quote": {
+    "text": "“I never stopped studying. Every Sunday evening I do physics with students from six countries, and nobody knows who paid and who didn’t.”",
+    "cite": "Lina, 17, Gaza · Physics B1 (sample text)",
+    "photo": "Student photo, with consent"
+  },
+  "teach": {
+    "eyebrow": "For teachers",
+    "title": "Teach with Darsna",
+    "text": "Teachers are students who applied and were approved. You get a verified badge, a fixed amount for every student, and a monthly payout that reaches you wherever you are.",
+    "cta": "Apply to teach",
+    "steps": [
+      "Send certificates, experience and a short sample",
+      "Reviewed, usually within 7 days",
+      "Propose a class and start teaching"
+    ]
+  },
+  "footer": {
+    "about": "Darsna: live classes with verified teachers, where every paid seat opens a free one for a student in Gaza or Sudan.",
+    "heads": [
+      "Learn",
+      "Community",
+      "About"
+    ],
+    "links": [
+      [
+        "Classes",
+        "Free seats",
+        "How it works"
+      ],
+      [
+        "Class board",
+        "Teachers",
+        "Discussions"
+      ],
+      [
+        "Mission",
+        "Partners",
+        "Privacy"
+      ]
+    ],
+    "legal": "© 2027 Darsna · an initiative of Gaza Students Beyond Borders"
+  }
+}

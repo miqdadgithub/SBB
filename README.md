@@ -6,7 +6,18 @@
 <p align="center"><em>Learn something. Open a seat for someone else.</em></p>
 <p align="center">طلاب بلا حدود</p>
 
-> **Status:** planning, nothing built yet. "SBB" is a working name; the visual design comes later.
+> **Status:** the home page is built (English and Arabic) from the design in [docs/design/frontend.md](docs/design/frontend.md). "Darsna / درسنا" is the working name.
+
+## Run it
+
+Needs Node 20 or newer.
+
+```bash
+npm install
+npm run dev     # http://localhost:3000, redirects to /en; /ar is Arabic
+npm test        # message keys and Arabic digits
+npm run build   # production build
+```
 
 ## What this is
 
