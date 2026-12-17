@@ -1,6 +1,5 @@
 <h1 align="center">YAZOL</h1>
 <p align="center"><em>Learn something. Open a seat for someone else.</em></p>
-<p align="center">طلاب بلا حدود</p>
 
 > **Status:** Buliding V1 
 >
