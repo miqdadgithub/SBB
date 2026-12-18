@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<!--
+  Yazol: "under construction" page.
+  Everything is in this one file: the page, the styling and the small script.
+  It loads nothing from other websites and sets no cookies.
+  To change the wording, edit the `copy` block in the script at the bottom,
+  and the English text in the page itself (shown before the script runs).
+-->
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yazol: under construction</title>
+  <meta name="description" content="Yazol is a fair-education platform for live online courses. The site is under construction.">
+  <meta name="theme-color" content="#1F1D18">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Yazol: under construction">
+  <meta property="og:description" content="A fair-education platform for live online courses. The site is under construction.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F1D18'/%3E%3Ctext x='32' y='46' font-family='Arial,Helvetica,sans-serif' font-size='42' font-weight='700' text-anchor='middle' fill='%23C9962B'%3EY%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #1f1d18;
+      --text: #f4f0e6;
+      --muted: #b9b2a1;
+      --gold: #c9962b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1.25rem;
+      color: var(--text);
+      background:
+        radial-gradient(60rem 28rem at 50% -8%, rgba(201, 150, 43, 0.22), transparent 70%),
+        var(--bg);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", sans-serif;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    main { width: min(34rem, 100%); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0 0 1.75rem;
+      padding: 0.4rem 1rem;
+      border: 1px solid rgba(201, 150, 43, 0.55);
+      border-radius: 999px;
+      color: var(--gold);
+      font-size: 0.95rem;
+    }
+
+    .dot {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.5rem, 14vw, 7rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .tagline {
+      margin: 1.1rem 0 0;
+      font-size: clamp(1.15rem, 3.6vw, 1.5rem);
+      text-wrap: balance;
+    }
+
+    .bar {
+      position: relative;
+      direction: ltr;
+      width: min(18rem, 70%);
+      height: 4px;
+      margin: 2rem auto;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(201, 150, 43, 0.2);
+    }
+
+    .bar::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 40%;
+      border-radius: inherit;
+      background: var(--gold);
+      animation: slide 2.2s ease-in-out infinite;
+    }
+
+    .note {
+      max-width: 28rem;
+      margin: 0 auto;
+      color: var(--muted);
+      text-wrap: balance;
+    }
+
+    .lang {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      direction: ltr;
+      gap: 0.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .lang[hidden] { display: none; }
+
+    .lang button {
+      min-height: 2.75rem;
+      padding: 0.5rem 1.1rem;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid rgba(244, 240, 230, 0.25);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang button:hover { color: var(--text); border-color: var(--text); }
+    .lang button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+    .lang button[aria-pressed="true"] {
+      color: var(--bg);
+      background: var(--gold);
+      border-color: var(--gold);
+      cursor: default;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    @keyframes slide {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(250%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dot, .bar::before { animation: none; }
+      .bar::before { width: 100%; opacity: 0.55; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="badge"><span class="dot" aria-hidden="true"></span><span data-t="badge">Under construction</span></p>
+    <h1 translate="no">Yazol</h1>
+    <p class="tagline" data-t="tagline">Fair education, live and online.</p>
+    <div class="bar" aria-hidden="true"></div>
+    <p class="note" data-t="note">We are building the platform right now. Please check back soon.</p>
+
+    <nav class="lang" aria-label="Language" hidden>
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="ar" lang="ar" aria-pressed="false">العربية</button>
+      <button type="button" data-lang="it" lang="it" aria-pressed="false">Italiano</button>
+    </nav>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // The wording in each language. Edit the text between the quotes.
+      var copy = {
+        en: {
+          dir: "ltr",
+          title: "Yazol: under construction",
+          badge: "Under construction",
+          tagline: "Fair education, live and online.",
+          note: "We are building the platform right now. Please check back soon."
+        },
+        ar: {
+          dir: "rtl",
+          title: "Yazol: الموقع قيد الإنشاء",
+          badge: "الموقع قيد الإنشاء",
+          tagline: "تعليم عادل، مباشر وعبر الإنترنت.",
+          note: "نعمل الآن على بناء المنصة. يرجى العودة قريبًا."
+        },
+        it: {
+          dir: "ltr",
+          title: "Yazol: sito in costruzione",
+          badge: "Sito in costruzione",
+          tagline: "Istruzione equa, dal vivo e online.",
+          note: "Stiamo costruendo la piattaforma proprio ora. Torna a trovarci presto."
+        }
+      };
+
+      var texts = document.querySelectorAll("[data-t]");
+      var buttons = document.querySelectorAll("[data-lang]");
+
+      // Start in the visitor's browser language if we have it, otherwise English.
+      function firstLanguage() {
+        var wanted = navigator.languages && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || "en"];
+        for (var i = 0; i < wanted.length; i++) {
+          var code = String(wanted[i]).slice(0, 2).toLowerCase();
+          if (copy[code]) { return code; }
+        }
+        return "en";
+      }
+
+      function show(code) {
+        var words = copy[code];
+        document.documentElement.lang = code;
+        document.documentElement.dir = words.dir;
+        document.title = words.title;
+        texts.forEach(function (node) {
+          node.textContent = words[node.getAttribute("data-t")];
+        });
+        buttons.forEach(function (button) {
+          button.setAttribute("aria-pressed", String(button.getAttribute("data-lang") === code));
+        });
+      }
+
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          show(button.getAttribute("data-lang"));
+        });
+      });
+
+      document.querySelector(".lang").hidden = false;
+      show(firstLanguage());
+    })();
+  </script>
+</body>
+</html>
